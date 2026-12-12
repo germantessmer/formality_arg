@@ -1,50 +1,40 @@
-# Reproducibility note — from public `capa1` to the paper's inputs
+# Reproducibility note: from the public capa 1 files to the inputs of the pipeline
 
-This package is fully reproducible from the **publicly available layer-1 (`capa1`) EPH
-files** distributed on the EPH–Observatorio Dataverse
-([DOI 10.57715/UNR/BL85Z8](https://doi.org/10.57715/UNR/BL85Z8)). This note documents the
-one place where the public input differs from the internal working data, and how the
-pipeline closes that gap.
+This note documents the one place where the public input differs from the data the pipeline reads, how the package closes that gap, and how the result was verified. Coverage throughout is 37 quarters, 2016Q4 to 2025Q4.
 
 ## The gap
 
-The analysis was developed against an internal layer-2 (`capa2`) dataset that adds derived
-variables and applies a handful of recodes on top of `capa1`. Only `capa1` is published.
-The pipeline needs a small, well-defined set of those layer-2 transformations.
+The pipeline reads the EPH in its "capa 2" form. Capa 2 is a derived layer of the authors' EPH processing project (`eph_full`). It is not published.
 
-A column-by-column comparison of the panel built from `capa1` against the panel used for the
-paper showed that exactly **two derived variables were missing** and **four columns needed
-the layer-2 form**. Everything else in `capa1` is already what the pipeline consumes.
+The public input is "capa 1", distributed on the Dataverse of Universidad Nacional de Rosario ([DOI 10.57715/UNR/BL85Z8](https://doi.org/10.57715/UNR/BL85Z8)). Capa 1 lacks a set of derived variables and recodes that the pipeline needs.
 
-## The fix — `script/funciones/derivar_capa2.R`
+## The fix: `00_prepara_capa2.R` and `lib/derivar_capa2.R`
 
-The function `derivar_vars_capa2()` is sourced by the function loader and applied on data
-load (in `01_carga_panel.R` and `00_diccionarios.R`). It is an **exact replica of the
-upstream layer-2 recodes** (`eph_full` `24.variables_capa2.R`, identical across the EPH
-pre-/post-2024Q4 methodologies), in two parts:
+`00_prepara_capa2.R` is run once, before the runner. It reads the 37 capa 1 files `EPH{YYYY}_T{Q}.RData` from `insumos/capa1/` (or from the folder given by the environment variable `EPH_CAPA1`), applies `lib/derivar_capa2.R` to each quarter and writes the result to `insumos/capa2/`. It takes about 2 minutes. The rest of the pipeline is unchanged.
 
-**(A) Derive the two layer-2-only variables**
-- `nivel_educ_obtenido2` — education level with consistency check.
-- `condicion_formalidad` — formality/informality status of the employed.
+`lib/derivar_capa2.R` replicates the following components of `eph_full`:
 
-Both are reconstructed from `capa1` inputs that exist in **every** quarter (education level,
-schooling, completion, approved year; activity status, pension-contribution `PP07H`,
-occupational category) — so the derivation is valid across the full backcasting range.
+- **(A) Derived variables.** `nivel_educ_obtenido2` and `condicion_formalidad`.
+- **(B) Normalization of existing variables.**
+  - `sexo`: the labels `Hombre` / `Mujer` become `Varones` / `Mujeres`.
+  - Income variables: every `ingreso_*` variable with a value of zero or less becomes `NA`, except the four household-level ones, which keep 0. Main-job incomes are kept only for the employed. Owner incomes are split by partners / no partners.
+  - `region` and `aglomerado` become character.
+- **(C) Identifiers.** `id_individuo`, `id_individuo_hist` and `id_hogar_trim`.
+- **(D) The capa 2 variables that stage `e11` reads.** `edad_categoria`, `edad_categoria_intervalo`, `nivel_educ_obtenido3`, `fit_formalidad`, `tipo_empleo` and `categoria_ocupacional2`.
+- **(E) Official household poverty and indigence.** INDEC methodology no. 22 with regional baskets: adult equivalents, household thresholds, `es_pobre_hogar`, `es_indigente_hogar` and the gaps.
 
-**(B) Normalize existing variables to the layer-2 form the paper used**
-- `sexo`: relabel `"Hombre"/"Mujer"` → `"Varones"/"Mujeres"` (the labels the model dummies
-  and the presentation dictionary expect).
-- `ingreso_total_individual`, `ingreso_real_total_individual`, `ingreso_real_capita_familiar`:
-  apply the rule `<= 0 → NA` as it stood **at the time of the paper**.
+## Verification
 
-The function is **idempotent and guarded**: if the input already contains these variables /
-labels (i.e. it is `capa2`), it is a no-op. So the same pipeline runs unchanged on either
-input.
+The verification was done on 2026-12-12. For each of the 37 quarters, 2016Q4 to 2025Q4, the files written by `00_prepara_capa2.R` were compared with the capa 2 files that the final run read.
 
-## Validation
+- The number of rows is the same in every quarter.
+- The two sets of files share between 339 and 432 columns per quarter. In every shared column the values, the classes and the factor levels are identical: 0 differing cells.
+- Capa 2 has between 1,075 and 1,513 further columns per quarter. They are dummies and cross-tabulation helpers. A search by name over all stages, `lib/` and `config/` found that the pipeline reads none of them, with one exception: `informal_nsnc`. Stage `e09h` prints this variable only when it is present. That stage is a diagnostic that feeds the authors' thesis, not the paper.
 
-The panel built from `capa1` (with this shim) is **identical to the paper's reference panel**
-— **0 differing cells across all 84 columns and ~1.84 million rows** (37 quarters, 2016Q4–
-2025Q3). Because the rest of the pipeline is deterministic (fixed `SEED_GLOBAL`), matching
-this foundational panel guarantees that all downstream proxies, models, contracts and
-reported figures reproduce the paper's values by construction.
+## The June 2026 shim is superseded
+
+The version of this package published in June 2026 included an earlier shim. It covered only component (A), the `sexo` relabel and three income variables. It no longer matched the current capa 2. The present `lib/derivar_capa2.R` replaces it.
+
+## Pending capa 1 release
+
+The verification above used capa 1 as reprocessed by the authors on 2026-11-23, after INDEC republished the quarters 2023Q4 to 2024Q3 with the redesigned questionnaire. That release has not yet been uploaded to the Dataverse; the upload is pending and is the authors' task. Earlier Dataverse releases are not guaranteed to reproduce the final results.

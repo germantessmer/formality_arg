@@ -1,0 +1,1390 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "generated": "2026-06-17",
+    "project": "formalidad_rev",
+    "title": "Variable dictionary for the EPH labour-informality backcasting pipeline",
+    "description": "Machine-readable dictionary of every variable involved in the project (original EPH fields and variables created across the 7-layer pipeline), with interpretation, English variable labels, and value labels. Built for AI-assisted interpretability. Working variable names follow the EPH-Observatorio re-labelling; original INDEC codes are given in the 'eph_code' field. The pipeline estimates labour informality in Argentina from the EPH survey (2016Q4-2025Q4) and bridges the 2023Q4 questionnaire redesign via predictive backcasting.",
+    "language": {
+      "labels": "en",
+      "value_labels": "es with en translation (label_en)",
+      "note": "Data and internal variable names remain in Spanish; English appears only at the presentation layer (see lib/diccionario_presentacion.R)."
+    },
+    "temporal_coverage": "2016Q4 - 2025Q4 (37 quarters; pandemic window 2020Q1-2021Q2 flagged for coherence checks)",
+    "sources": [
+      "manuscript appendix source A-variable-dictionary (not distributed) (curated original + derived variable dictionary)",
+      "manuscript appendix source C-measuring-informality (not distributed) (legacy formality measure)",
+      "manuscript appendix source D-housing-quality (not distributed) (Housing Quality Index / ICH)",
+      "manuscript appendix source E-proxies (not distributed) (heterofactor proxy system)",
+      "manuscript appendix source F-heterofactor (not distributed) (latent factors theta_A / theta_B)",
+      "manuscript appendix source K-sensitivity-rules (not distributed) (non-wage formality indicators)",
+      "etapas/e05_ich/e05a_diccionarios.R (education / attendance lookups)",
+      "config/parametros.R (categorical level definitions, model suffixes)",
+      "lib/diccionario_presentacion.R (ES->EN value-label translations)",
+      "etapas/e08_backcasting/ (model output / hybrid variable column conventions)"
+    ],
+    "model_suffixes": {
+      "description": "Three parallel model families are estimated in layers 4-6. Output columns carry a dynamic suffix <SUF> in {LPM4T, GLM4T, SLS4T}. In this dictionary <SUF> is a placeholder; replace with the concrete suffix.",
+      "LPM4T": "Linear Probability Model, 4 training quarters",
+      "GLM4T": "Logistic (binomial GLM), 4 training quarters",
+      "SLS4T": "Iterative support-restricted least squares (bounded LPM), 4 training quarters"
+    },
+    "layers": {
+      "0": "Dictionaries (education / attendance taxonomies)",
+      "1": "Base panel (raw EPH harmonised + first derived variables)",
+      "2": "Proxies + Housing Quality Index (ICH) inputs",
+      "3": "Heterofactor latent factors (theta_A, theta_B)",
+      "4": "LASSO predictive modelling (GLM / LPM / SLS)",
+      "5": "Backcasting (predicted formality) + hybrid variable",
+      "6": "Comparative reports",
+      "7": "Robustness / referee enrichment"
+    },
+    "schema": {
+      "variable_fields": ["name", "eph_code", "type", "label", "description", "group", "origin", "layer", "methodology", "construction", "universe", "values"],
+      "type_enum": ["char", "int", "numeric", "logical", "factor", "factor (ordered)"],
+      "origin_enum": ["original", "derived", "lookup", "indicator", "index", "proxy", "factor", "model_output"],
+      "methodology_enum": ["both", "legacy", "new", null],
+      "methodology_meaning": "legacy = pre-redesign concept; new = introduced by the 2023Q4 redesign; both = available across the whole panel; null = not applicable (constructed/analytical variable).",
+      "field_notes": {
+        "eph_code": "Original INDEC EPH code, or null for variables constructed in the pipeline.",
+        "universe": "Subpopulation over which the variable is defined (omitted when the full panel).",
+        "values": "Array of {value, label_en, meaning} for categorical/logical variables; omitted for continuous variables."
+      }
+    }
+  },
+  "variables": [
+    {
+      "name": "codusu",
+      "eph_code": "CODUSU",
+      "type": "char",
+      "label": "Dwelling ID",
+      "description": "Dwelling identification code. Together with nro_hogar and componente forms the longitudinal key of the EPH rotating panel.",
+      "group": "Panel identifiers",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "nro_hogar",
+      "eph_code": "NRO_HOGAR",
+      "type": "int",
+      "label": "Household ID",
+      "description": "Household identification code within the dwelling.",
+      "group": "Panel identifiers",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "componente",
+      "eph_code": "COMPONENTE",
+      "type": "int",
+      "label": "Person ID",
+      "description": "Person identifier within the household.",
+      "group": "Panel identifiers",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "anio",
+      "eph_code": "ANO4",
+      "type": "int",
+      "label": "Survey year",
+      "description": "Calendar year of the survey wave (2016-2025).",
+      "group": "Panel identifiers",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "trimestre",
+      "eph_code": "TRIMESTRE",
+      "type": "int",
+      "label": "Survey quarter",
+      "description": "Calendar quarter of the survey wave. Also selected by LASSO as a seasonal regressor in the predictive models.",
+      "group": "Panel identifiers",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [
+        {"value": "1", "label_en": "Q1", "meaning": "Jan-Mar"},
+        {"value": "2", "label_en": "Q2", "meaning": "Apr-Jun"},
+        {"value": "3", "label_en": "Q3", "meaning": "Jul-Sep"},
+        {"value": "4", "label_en": "Q4", "meaning": "Oct-Dec"}
+      ]
+    },
+    {
+      "name": "mas_500",
+      "eph_code": "MAS_500",
+      "type": "logical",
+      "label": "Agglomeration 500k+",
+      "description": "Indicates whether the agglomeration has 500,000 or more inhabitants.",
+      "group": "Panel identifiers",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [
+        {"value": "S", "label_en": "Yes", "meaning": "500,000+ inhabitants"},
+        {"value": "N", "label_en": "No", "meaning": "Fewer than 500,000 inhabitants"}
+      ]
+    },
+    {
+      "name": "edad",
+      "eph_code": "CH06",
+      "type": "int",
+      "label": "Age",
+      "description": "Age in completed years. Used to define analysis universes (e.g., age 18-60).",
+      "group": "Demographics",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "sexo",
+      "eph_code": "CH04",
+      "type": "factor",
+      "label": "Sex",
+      "description": "Respondent sex. Original EPH labels Varon/Mujer; normalised in the public-replication path to Varones/Mujeres.",
+      "group": "Demographics",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [
+        {"value": "Varones", "label_en": "Male", "meaning": "Male"},
+        {"value": "Mujeres", "label_en": "Female", "meaning": "Female"}
+      ]
+    },
+    {
+      "name": "aglomerado",
+      "eph_code": "AGLOMERADO",
+      "type": "factor",
+      "label": "Agglomeration",
+      "description": "Urban agglomeration code. The EPH covers 31 urban agglomerations (e.g., Gran Mendoza, Gran Tucuman, Ushuaia, GBA). Primary geographic unit for transportability and held-out-agglomerate robustness.",
+      "group": "Demographics",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "region",
+      "eph_code": "REGION",
+      "type": "factor",
+      "label": "Region",
+      "description": "Geographic region grouping agglomerations.",
+      "group": "Demographics",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [
+        {"value": "GBA", "label_en": "Greater Buenos Aires (GBA)", "meaning": "Ciudad de Buenos Aires + Gran Buenos Aires partidos"},
+        {"value": "Pampeana", "label_en": "Pampeana", "meaning": "Central Pampas region"},
+        {"value": "NOA", "label_en": "Northwest (Noroeste Argentino, NOA)", "meaning": "Northwest"},
+        {"value": "NEA", "label_en": "Northeast (Noreste Argentino, NEA)", "meaning": "Northeast"},
+        {"value": "Cuyo", "label_en": "Cuyo", "meaning": "West-central region"},
+        {"value": "Patagonia", "label_en": "Patagonia", "meaning": "Southern region"}
+      ]
+    },
+    {
+      "name": "pondera",
+      "eph_code": "PONDERA",
+      "type": "numeric",
+      "label": "Sampling weight",
+      "description": "Survey expansion factor (sampling weight). Used to produce population-representative rates, the MCA, and all weighted statistics.",
+      "group": "Demographics",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "parentesco",
+      "eph_code": "CH03",
+      "type": "factor",
+      "label": "Relationship to head",
+      "description": "Relationship of the person to the household head (head, spouse, child, etc.).",
+      "group": "Demographics",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "estado_civil",
+      "eph_code": "CH07",
+      "type": "factor",
+      "label": "Marital status",
+      "description": "Marital / partnership status. Used in assortative-matching proxy imputation.",
+      "group": "Demographics",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "alfabetizacion",
+      "eph_code": "CH09",
+      "type": "factor",
+      "label": "Literate",
+      "description": "Whether the person can read and write (literacy, not illiteracy).",
+      "group": "Demographics",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [
+        {"value": "Si", "label_en": "Yes", "meaning": "Can read and write"},
+        {"value": "No", "label_en": "No", "meaning": "Cannot read and write"},
+        {"value": "Ns/Nr", "label_en": "DK/NR", "meaning": "Does not know / no response"}
+      ]
+    },
+    {
+      "name": "lugar_nacimiento",
+      "eph_code": "CH15",
+      "type": "factor",
+      "label": "Place of birth",
+      "description": "Place of birth (same locality, other province, another country, etc.).",
+      "group": "Demographics",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "asistencia_escuela",
+      "eph_code": "CH10",
+      "type": "factor",
+      "label": "School attendance",
+      "description": "Whether the person attends or attended an educational institution. Source for the binary 'asiste' lookup.",
+      "group": "Education",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [
+        {"value": "Si", "label_en": "Yes", "meaning": "Currently attends"},
+        {"value": "Asistio", "label_en": "Attended", "meaning": "Attended in the past, no longer attends"},
+        {"value": "Nunca", "label_en": "Never", "meaning": "Never attended an educational institution"},
+        {"value": "No corresponde", "label_en": "Not applicable", "meaning": "Out of universe (non-school age or already graduated)"},
+        {"value": "Ns/Nr", "label_en": "DK/NR", "meaning": "Does not know / no response"}
+      ]
+    },
+    {
+      "name": "tipo_escuela",
+      "eph_code": "CH11",
+      "type": "factor",
+      "label": "School management type",
+      "description": "Management type of the educational institution (public vs private).",
+      "group": "Education",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "nivel_educ_cursado",
+      "eph_code": "CH12",
+      "type": "factor",
+      "label": "Highest level attended",
+      "description": "Highest educational level the person attended. Combined with anio_aprobado (CH14) to build nivel_educ_obtenido2.",
+      "group": "Education",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "anio_aprobado",
+      "eph_code": "CH14",
+      "type": "int",
+      "label": "Last year completed",
+      "description": "Last year of education completed within the attended level.",
+      "group": "Education",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "categoria_ocupacional",
+      "eph_code": "CAT_OCUP",
+      "type": "factor",
+      "label": "Occupational category",
+      "description": "Occupational category of the worker. Central to the formality classification: employees are classified via pension withholding, while employers and self-employed are classified via unit-level indicators (any-of rule).",
+      "group": "Labour",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [
+        {"value": "Empleado", "label_en": "Employee", "meaning": "Wage / salaried worker (also labelled Asalariado)"},
+        {"value": "Patron", "label_en": "Employer", "meaning": "Employer (owns a unit with employees)"},
+        {"value": "Cuenta Propia", "label_en": "Self-employed", "meaning": "Own-account / self-employed worker"},
+        {"value": "Familiar", "label_en": "Unpaid family worker", "meaning": "Home / family production worker; informal by definition under the broad concept"}
+      ]
+    },
+    {
+      "name": "miembros_hogar",
+      "eph_code": "IX_TOT",
+      "type": "int",
+      "label": "Household size",
+      "description": "Total number of household members.",
+      "group": "Household",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "menores10",
+      "eph_code": "IX_MEN10",
+      "type": "int",
+      "label": "Members under 10",
+      "description": "Number of household members under 10 years old.",
+      "group": "Household",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "mayores10",
+      "eph_code": "IX_MAYEQ10",
+      "type": "int",
+      "label": "Members 10+",
+      "description": "Number of household members aged 10 or older.",
+      "group": "Household",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "ingreso_total_individual",
+      "eph_code": "P47T",
+      "type": "numeric",
+      "label": "Total individual income (nominal)",
+      "description": "Total individual income in nominal pesos. Deflated to build ingreso_real_total_individual. ~22% structurally missing in the EPH (not random).",
+      "group": "Income",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "ipcf",
+      "eph_code": "IPCF",
+      "type": "numeric",
+      "label": "Per capita family income (nominal)",
+      "description": "Nominal per capita family income. Deflated to build ingreso_real_capita_familiar.",
+      "group": "Income",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both"
+    },
+    {
+      "name": "vive_alquiler",
+      "eph_code": "V8",
+      "type": "logical",
+      "label": "Income: rental",
+      "description": "Household received rental income from owned property in the three months before the survey.",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "vive_ganancias_negocio",
+      "eph_code": "V9",
+      "type": "logical",
+      "label": "Income: business profits",
+      "description": "Profits from a business in which no household member works.",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "vive_renta_financiera",
+      "eph_code": "V10",
+      "type": "logical",
+      "label": "Income: financial returns",
+      "description": "Interest or returns from fixed-term deposits or investments.",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "vive_beca",
+      "eph_code": "V11",
+      "type": "logical",
+      "label": "Income: scholarship",
+      "description": "Scholarship income.",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "vive_cuota_alimenticia",
+      "eph_code": "V12",
+      "type": "logical",
+      "label": "Income: alimony/aid",
+      "description": "Alimony or monetary aid from persons outside the household.",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "vive_ahorros",
+      "eph_code": "V13",
+      "type": "logical",
+      "label": "Income: savings",
+      "description": "Spending from savings.",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "vive_prestamos_personas",
+      "eph_code": "V14",
+      "type": "logical",
+      "label": "Income: loans from people",
+      "description": "Loans from family or friends.",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "vive_prestamos_financieros",
+      "eph_code": "V15",
+      "type": "logical",
+      "label": "Income: bank loans",
+      "description": "Loans from banks or financial institutions.",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "vive_financiamiento",
+      "eph_code": "V16",
+      "type": "logical",
+      "label": "Income: instalment credit",
+      "description": "Instalment purchases or credit-card financing.",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "vive_venta_bienes",
+      "eph_code": "V17",
+      "type": "logical",
+      "label": "Income: sale of belongings",
+      "description": "Sale of personal belongings.",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "vive_otro_ingreso",
+      "eph_code": "V18",
+      "type": "logical",
+      "label": "Income: other cash",
+      "description": "Other cash income (alms, gambling, etc.).",
+      "group": "Livelihood strategies",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "both",
+      "values": [{"value": "1", "label_en": "Yes", "meaning": "Relied on this source"}, {"value": "0", "label_en": "No", "meaning": "Did not"}]
+    },
+    {
+      "name": "formalidad_empleo",
+      "eph_code": "EMPLEO",
+      "type": "logical",
+      "label": "Employment formality (new design)",
+      "description": "Employment formality classification introduced by the 2023Q4 EPH redesign. The only new-design variable retained in the working panel; observed from 2023Q4 onward. Ground truth for the predictive models, estimated on the four quarters of the estimation window (2024Q4-2025Q3).",
+      "group": "Target variable",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "new",
+      "universe": "Employed, 2023Q4 onward",
+      "values": [
+        {"value": "Formal", "label_en": "Formal", "meaning": "Formal employment under the redesign concept"},
+        {"value": "Informal", "label_en": "Informal", "meaning": "Informal employment under the redesign concept"}
+      ]
+    },
+    {
+      "name": "desc_jubilatorio_asalariado",
+      "eph_code": "PP07H",
+      "type": "factor",
+      "label": "Pension withholding (employee-side)",
+      "description": "Whether pension contributions are withheld from the worker's wages by the employer. The standard pre-redesign (legacy) proxy for registered wage employment. Informative for employees; conceptually ill-posed for employers and self-employed. <2% missing among employees (imputed via Random Forest).",
+      "group": "Formality - legacy",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "legacy",
+      "universe": "Employed (employee-side question)",
+      "values": [
+        {"value": "Si", "label_en": "Yes", "meaning": "Contributions withheld -> classified Formal (legacy)"},
+        {"value": "No", "label_en": "No", "meaning": "Not withheld -> classified Informal (legacy)"},
+        {"value": "No corresponde", "label_en": "Not applicable", "meaning": "Out of universe (most employers/self-employed land here)"}
+      ]
+    },
+    {
+      "name": "aporto_como",
+      "eph_code": "PP05I",
+      "type": "factor",
+      "label": "Own social-security contribution",
+      "description": "Indicator (i) of the non-wage formality rule: whether the worker contributes directly to social security (as monotributista, monotributista social, or autonomo). Most prevalent formalisation signal among non-wage workers.",
+      "group": "Formality - non-wage indicators (new)",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "new",
+      "universe": "Employers and self-employed",
+      "values": [
+        {"value": "Yes", "label_en": "Yes", "meaning": "Contributes (monotributo / autonomo)"},
+        {"value": "No", "label_en": "No", "meaning": "Does not contribute (Ns/Nr and missing treated as No)"}
+      ]
+    },
+    {
+      "name": "emite_facturas",
+      "eph_code": "PP05B3",
+      "type": "factor",
+      "label": "Workplace can issue invoices",
+      "description": "Whether the business where an unpaid family worker works or helps can issue invoices (INDEC, Metodologia No. 43, table 2). In the microdata it is answered only by family workers; the invoicing question of employers and the self-employed is PP05K (emite_facturas2).",
+      "group": "Formality - non-wage indicators (new)",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "new",
+      "universe": "Unpaid family workers (business where they work or help)",
+      "values": [
+        {"value": "Yes", "label_en": "Yes", "meaning": "Can issue invoices"},
+        {"value": "No", "label_en": "No", "meaning": "Cannot / not applicable"}
+      ]
+    },
+    {
+      "name": "emite_facturas2",
+      "eph_code": "PP05K",
+      "type": "factor",
+      "label": "Issues invoices (fallback)",
+      "description": "Invoicing question of employers and the self-employed, asked of those who did not contribute to social security in the last three months (INDEC, Metodologia No. 43, table 1). The invoicing indicator of the any-of rule; in the data it is the only invoicing item that applies to non-wage workers (PP05B3 is answered only by family workers).",
+      "group": "Formality - non-wage indicators (new)",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "new",
+      "universe": "Employers and self-employed",
+      "values": [
+        {"value": "Yes", "label_en": "Yes", "meaning": "Issues invoices for own work"},
+        {"value": "No", "label_en": "No", "meaning": "Does not"}
+      ]
+    },
+    {
+      "name": "tiene_contador_ind",
+      "eph_code": "PP06E1",
+      "type": "factor",
+      "label": "Uses accounting services",
+      "description": "Indicator (iii) of the non-wage formality rule: whether the worker/unit uses accounting services.",
+      "group": "Formality - non-wage indicators (new)",
+      "origin": "original",
+      "layer": 1,
+      "methodology": "new",
+      "universe": "Employers and self-employed",
+      "values": [
+        {"value": "Yes", "label_en": "Yes", "meaning": "Uses accounting services"},
+        {"value": "No", "label_en": "No", "meaning": "Does not"}
+      ]
+    },
+    {
+      "name": "nivel_educ_obtenido2",
+      "eph_code": null,
+      "type": "factor (ordered)",
+      "label": "Educational attainment (consolidated)",
+      "description": "Consolidated educational attainment. Recoded from CH12 (level attended) and CH14 (last year completed). >=99.9% complete. Backs the years-of-education lookups (anios_educ, edad_teorica, anios_objetivo).",
+      "group": "Education",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Recoded from nivel_educ_cursado (CH12) x anio_aprobado (CH14) using the Argentine education taxonomy in 00_diccionarios.R.",
+      "values": [
+        {"value": "Sin instruccion", "label_en": "No schooling", "meaning": "0 years"},
+        {"value": "Primaria Incompleta", "label_en": "Primary incomplete", "meaning": "~3.5 years"},
+        {"value": "Primaria Completa", "label_en": "Primary complete", "meaning": "~7 years"},
+        {"value": "Secundaria Incompleta", "label_en": "Secondary incomplete", "meaning": "~9.5 years"},
+        {"value": "Secundaria Completa", "label_en": "Secondary complete", "meaning": "~12 years"},
+        {"value": "Terciario Incompleto", "label_en": "Tertiary incomplete", "meaning": "~13.5 years"},
+        {"value": "Terciario Completo", "label_en": "Tertiary complete", "meaning": "~15 years"},
+        {"value": "Universitaria Incompleta", "label_en": "University incomplete", "meaning": "~14 years"},
+        {"value": "Universitaria Completa", "label_en": "University complete", "meaning": "~17 years"}
+      ]
+    },
+    {
+      "name": "asiste",
+      "eph_code": null,
+      "type": "int",
+      "label": "Currently attending (binary)",
+      "description": "Binary recode of asistencia_escuela (CH10): 1 = currently attends, 0 = attended/never/not applicable, NA = DK/NR. Generated by the layer-0 dictionary lookup.",
+      "group": "Education",
+      "origin": "lookup",
+      "layer": 0,
+      "methodology": "both",
+      "construction": "00_dic_asistencia.csv lookup (asist_chr -> asiste).",
+      "values": [
+        {"value": "1", "label_en": "Attending", "meaning": "Currently attends"},
+        {"value": "0", "label_en": "Not attending", "meaning": "Attended in the past / never / not applicable"}
+      ]
+    },
+    {
+      "name": "anios_educ",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Years of education",
+      "description": "Years of completed education mapped from nivel_educ_obtenido2 via the education taxonomy. Used in school-delay and educational-climate proxies.",
+      "group": "Education",
+      "origin": "lookup",
+      "layer": 0,
+      "methodology": "both",
+      "construction": "00_dic_nivel_educ.csv lookup (nivel_chr -> anios_educ)."
+    },
+    {
+      "name": "edad_teorica",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Theoretical age for level",
+      "description": "Theoretical age at which the educational level is normally completed; reference for cohort school-delay computation.",
+      "group": "Education",
+      "origin": "lookup",
+      "layer": 0,
+      "methodology": "both",
+      "construction": "00_dic_nivel_educ.csv lookup (nivel_chr -> edad_teorica)."
+    },
+    {
+      "name": "anios_objetivo",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Target years for level",
+      "description": "Target (expected) years of education associated with the level.",
+      "group": "Education",
+      "origin": "lookup",
+      "layer": 0,
+      "methodology": "both",
+      "construction": "00_dic_nivel_educ.csv lookup (nivel_chr -> anios_objetivo)."
+    },
+    {
+      "name": "condicion_actividad",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Activity status",
+      "description": "Labour-force activity status. Constructed from the EPH ESTADO variable. Defines analysis universes (employed, EAP, age 18-60).",
+      "group": "Labour",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Constructed from ESTADO.",
+      "values": [
+        {"value": "Ocupado", "label_en": "Employed", "meaning": "Worked >=1 hour in the reference week"},
+        {"value": "Desocupado", "label_en": "Unemployed", "meaning": "Not working, actively searching"},
+        {"value": "Inactivo", "label_en": "Inactive", "meaning": "Out of the labour force"}
+      ]
+    },
+    {
+      "name": "seccion_ocupado",
+      "eph_code": null,
+      "type": "char",
+      "label": "Economic section (main occupation)",
+      "description": "Economic section (industry) of the main occupation, 24 substantive levels. Coalesced into the analytical 'seccion' for the EAP universe.",
+      "group": "Labour",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Coalesced from EPH occupation-code fields.",
+      "values_ref": "seccion_levels"
+    },
+    {
+      "name": "seccion_desocupado",
+      "eph_code": null,
+      "type": "char",
+      "label": "Economic section (last occupation, unemployed)",
+      "description": "Economic section of the last occupation for unemployed workers with prior employment.",
+      "group": "Labour",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Coalesced from EPH occupation-code fields.",
+      "values_ref": "seccion_levels"
+    },
+    {
+      "name": "calificacion_ocupado",
+      "eph_code": null,
+      "type": "char",
+      "label": "Occupational qualification (main occupation)",
+      "description": "CNO-based occupational qualification level of the main occupation. Source of the normalized-qualification cognitive proxy.",
+      "group": "Labour",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Coalesced from EPH occupation-code fields.",
+      "values_ref": "calificacion_levels"
+    },
+    {
+      "name": "calificacion_desocupado",
+      "eph_code": null,
+      "type": "char",
+      "label": "Occupational qualification (last occupation, unemployed)",
+      "description": "Occupational qualification of the last occupation for unemployed workers with prior employment.",
+      "group": "Labour",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Coalesced from EPH occupation-code fields.",
+      "values_ref": "calificacion_levels"
+    },
+    {
+      "name": "seccion",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Economic section (EAP)",
+      "description": "Analytical economic-section variable for the economically active population, coalescing seccion_ocupado and seccion_desocupado. 100% complete in EAP. Predictor in the heterofactor and predictive stages.",
+      "group": "Labour",
+      "origin": "derived",
+      "layer": 2,
+      "methodology": "both",
+      "universe": "Economically active population (EAP)",
+      "construction": "coalesce(seccion_ocupado, seccion_desocupado) with non-EAP / no-experience levels.",
+      "values_ref": "seccion_levels"
+    },
+    {
+      "name": "calificacion",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Occupational qualification (EAP)",
+      "description": "Analytical occupational-qualification variable for the EAP, coalescing calificacion_ocupado and calificacion_desocupado. 100% complete in EAP.",
+      "group": "Labour",
+      "origin": "derived",
+      "layer": 2,
+      "methodology": "both",
+      "universe": "Economically active population (EAP)",
+      "construction": "coalesce(calificacion_ocupado, calificacion_desocupado) with non-EAP / no-classification levels.",
+      "values_ref": "calificacion_levels"
+    },
+    {
+      "name": "tamanio_empresa",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Firm size",
+      "description": "Size of the establishment where the person works. Constructed from EPH establishment-size questions.",
+      "group": "Labour",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Constructed from establishment-size questions."
+    },
+    {
+      "name": "condicion_formalidad",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Formality status",
+      "description": "Worker formality status, joined from the taxonomy panel. Operationalises the legacy classification for employees plus the any-of rule for non-wage workers (see Appendix C and K).",
+      "group": "Labour",
+      "origin": "derived",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Joined from panel_taxonomia (legacy + any-of rule).",
+      "values": [
+        {"value": "Formal", "label_en": "Formal", "meaning": "Formal worker"},
+        {"value": "Informal", "label_en": "Informal", "meaning": "Informal worker (legacy label: 'No formal')"},
+        {"value": "No corresponde", "label_en": "Not applicable", "meaning": "Out of universe"}
+      ]
+    },
+    {
+      "name": "antiguedad_ocup_principal",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Tenure, main occupation (months)",
+      "description": "Tenure in the main occupation, in months. Computed from tenure questions in Script 01.",
+      "group": "Tenure",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Computed from tenure questions."
+    },
+    {
+      "name": "antiguedad_ocup_indep",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Tenure, independent work (months)",
+      "description": "Tenure for independent (self-employed) workers, in months.",
+      "group": "Tenure",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Computed from self-employment tenure questions."
+    },
+    {
+      "name": "antiguedad_ocup_anterior",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Tenure, last occupation (months)",
+      "description": "Tenure in the last occupation for unemployed workers with prior employment, in months.",
+      "group": "Tenure",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Computed from previous-job tenure questions."
+    },
+    {
+      "name": "principal_tareas_hogar",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Main household-chores person",
+      "description": "Main person responsible for household chores, from the household-organization module.",
+      "group": "Household",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Constructed from household-organization module."
+    },
+    {
+      "name": "otros_tareas_hogar",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Other household-chores persons",
+      "description": "Other persons contributing to household chores, from the household-organization module.",
+      "group": "Household",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Constructed from household-organization module."
+    },
+    {
+      "name": "nbi",
+      "eph_code": null,
+      "type": "logical",
+      "label": "Unsatisfied Basic Needs (UBN)",
+      "description": "Whether the household has at least one Unsatisfied Basic Need (Necesidades Basicas Insatisfechas). External deprivation benchmark; strongly (negatively) related to the ICH.",
+      "group": "Household",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Constructed from housing and household indicators.",
+      "values": [
+        {"value": "0", "label_en": "Without UBN", "meaning": "No unsatisfied basic need"},
+        {"value": "1", "label_en": "With UBN", "meaning": "At least one unsatisfied basic need"}
+      ]
+    },
+    {
+      "name": "ingreso_real_total_individual",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Real total individual income",
+      "description": "Real (deflated) total individual income. Built by deflating P47T. Non-zero real values must be validated before the pipeline (bad deflation mimics a structural factor failure).",
+      "group": "Income",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Deflated from ingreso_total_individual (P47T)."
+    },
+    {
+      "name": "ingreso_real_capita_familiar",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Real per capita family income",
+      "description": "Real (deflated) per capita family income. Built by deflating IPCF.",
+      "group": "Income",
+      "origin": "derived",
+      "layer": 1,
+      "methodology": "both",
+      "construction": "Deflated from IPCF."
+    },
+    {
+      "name": "ingreso_real_final",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Imputed real income",
+      "description": "Final real income series used downstream, with structural EPH income missingness handled. 100% complete. Used in the housing-residual proxy regression.",
+      "group": "Income",
+      "origin": "derived",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Real income after deflation and resolution of structural missingness."
+    },
+    {
+      "name": "housing_raw_inputs",
+      "eph_code": "IV1-IV11, II4_2, II4_3, II7, II8",
+      "type": "factor",
+      "label": "Raw EPH housing variables",
+      "description": "Group of raw EPH dwelling/housing items (IV1-IV11 dwelling and material questions; II4_2, II4_3, II7, II8 household-condition questions). Not analysed individually; they are the inputs from which the ten ICH housing indicators are built. Omitted from the paper's variable tables because they serve only as intermediate ICH inputs.",
+      "group": "Housing (ICH inputs)",
+      "origin": "original",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Grouped/recoded into the ten housing indicators below."
+    },
+    {
+      "name": "tipo_vivienda",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Dwelling type",
+      "description": "ICH indicator: dwelling classification.",
+      "group": "Housing (ICH indicators)",
+      "origin": "indicator",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Recoded from raw dwelling-type EPH variable.",
+      "values": [
+        {"value": "casa", "label_en": "House", "meaning": "House"},
+        {"value": "departamento", "label_en": "Apartment", "meaning": "Apartment"},
+        {"value": "otro_tipo_vivienda", "label_en": "Other dwelling", "meaning": "Other dwelling type"}
+      ]
+    },
+    {
+      "name": "n_ambientes",
+      "eph_code": null,
+      "type": "factor (ordered)",
+      "label": "Number of rooms",
+      "description": "ICH indicator: number of rooms, with 5+ collapsed.",
+      "group": "Housing (ICH indicators)",
+      "origin": "indicator",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Rooms count; >=5 collapsed to '5_mas'.",
+      "values": [
+        {"value": "1", "label_en": "1 room", "meaning": "1"},
+        {"value": "2", "label_en": "2 rooms", "meaning": "2"},
+        {"value": "3", "label_en": "3 rooms", "meaning": "3"},
+        {"value": "4", "label_en": "4 rooms", "meaning": "4"},
+        {"value": "5_mas", "label_en": "5+ rooms", "meaning": ">=5"}
+      ]
+    },
+    {
+      "name": "piso",
+      "eph_code": null,
+      "type": "factor (ordered)",
+      "label": "Floor quality",
+      "description": "ICH indicator: floor material quality (tiles/wood vs cement vs dirt). Among the top contributors to MCA Dim1.",
+      "group": "Housing (ICH indicators)",
+      "origin": "indicator",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Material-based recode of the EPH floor-material variable.",
+      "values": [
+        {"value": "piso_alta_calidad", "label_en": "Floor: high quality", "meaning": "Tiles / wood"},
+        {"value": "piso_mediana_calidad", "label_en": "Floor: medium quality", "meaning": "Cement"},
+        {"value": "piso_precario", "label_en": "Floor: precarious", "meaning": "Dirt / loose"}
+      ]
+    },
+    {
+      "name": "techo",
+      "eph_code": null,
+      "type": "factor (ordered)",
+      "label": "Roof quality",
+      "description": "ICH indicator: roof solidity, a two-factor combination of material and surface finish.",
+      "group": "Housing (ICH indicators)",
+      "origin": "indicator",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Two-factor recode: material x surface finish.",
+      "values": [
+        {"value": "techo_alta_solidez", "label_en": "Roof: high solidity", "meaning": "High solidity"},
+        {"value": "techo_calidad_media", "label_en": "Roof: medium quality", "meaning": "Medium"},
+        {"value": "techo_precario", "label_en": "Roof: precarious", "meaning": "Precarious"}
+      ]
+    },
+    {
+      "name": "agua",
+      "eph_code": null,
+      "type": "factor (ordered)",
+      "label": "Water access",
+      "description": "ICH indicator: water access (network supply AND interior connection vs external).",
+      "group": "Housing (ICH indicators)",
+      "origin": "indicator",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Network supply AND interior connection -> indoor; otherwise external.",
+      "values": [
+        {"value": "agua_red_interior", "label_en": "Water: indoor network", "meaning": "Network + interior connection"},
+        {"value": "agua_exterior", "label_en": "Water: external", "meaning": "External access"}
+      ]
+    },
+    {
+      "name": "saneamiento",
+      "eph_code": null,
+      "type": "factor (ordered)",
+      "label": "Sanitation",
+      "description": "ICH indicator: sanitation. 'Optimal' requires four simultaneous conditions (bathroom present, inside the dwelling, flush mechanism, sewer drainage). Strongest single contributor to MCA Dim1.",
+      "group": "Housing (ICH indicators)",
+      "origin": "indicator",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Optimal = bathroom + inside + flush + sewer; otherwise deficit.",
+      "values": [
+        {"value": "saneamiento_optimo", "label_en": "Sanitation: optimal", "meaning": "All four conditions met"},
+        {"value": "saneamiento_deficitario", "label_en": "Sanitation: deficit", "meaning": "At least one condition unmet"}
+      ]
+    },
+    {
+      "name": "combustible",
+      "eph_code": null,
+      "type": "factor (ordered)",
+      "label": "Cooking fuel",
+      "description": "ICH indicator: cooking fuel (grid gas vs bottled gas vs other/precarious).",
+      "group": "Housing (ICH indicators)",
+      "origin": "indicator",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Grid gas vs bottled vs other.",
+      "values": [
+        {"value": "gas_red", "label_en": "Gas: network", "meaning": "Network (grid) gas"},
+        {"value": "gas_tubo_garrafa", "label_en": "Gas: bottled", "meaning": "Bottled gas"},
+        {"value": "combustible_precario", "label_en": "Fuel: precarious", "meaning": "Other / precarious fuel"}
+      ]
+    },
+    {
+      "name": "tenencia",
+      "eph_code": null,
+      "type": "factor (ordered)",
+      "label": "Tenure status",
+      "description": "ICH indicator: tenure security (ownership vs rental vs informal occupancy).",
+      "group": "Housing (ICH indicators)",
+      "origin": "indicator",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Ownership vs rental vs informal occupancy.",
+      "values": [
+        {"value": "propietario", "label_en": "Owner", "meaning": "Owner"},
+        {"value": "inquilino", "label_en": "Tenant", "meaning": "Renter"},
+        {"value": "ocupante_precario", "label_en": "Occupant (precarious)", "meaning": "Informal occupant"}
+      ]
+    },
+    {
+      "name": "garage",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Garage",
+      "description": "ICH indicator: presence of a garage (binary).",
+      "group": "Housing (ICH indicators)",
+      "origin": "indicator",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Binary presence indicator.",
+      "values": [
+        {"value": "si_garage", "label_en": "Garage: yes", "meaning": "Has garage"},
+        {"value": "no_garage", "label_en": "Garage: no", "meaning": "No garage"}
+      ]
+    },
+    {
+      "name": "lavadero",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Laundry room",
+      "description": "ICH indicator: presence of a laundry room (binary).",
+      "group": "Housing (ICH indicators)",
+      "origin": "indicator",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Binary presence indicator.",
+      "values": [
+        {"value": "si_lavadero", "label_en": "Laundry: yes", "meaning": "Has laundry room"},
+        {"value": "no_lavadero", "label_en": "Laundry: no", "meaning": "No laundry room"}
+      ]
+    },
+    {
+      "name": "ich_score",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Housing Quality Index (ICH)",
+      "description": "Housing Quality Index (Indice de Calidad Habitacional), 0-100. First MCA dimension over the ten housing indicators, min-max normalised and sign-inverted so higher = better housing. Estimated on the pooled panel with survey weights (pondera); 100% complete; temporally stable (quarterly mean ~74-76); moderate positive correlation with log income. Feeds the housing-residual socioemotional proxy.",
+      "group": "Housing (ICH index)",
+      "origin": "index",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "MCA Dim1 of ten housing indicators -> ICH = 100 - (c - min(c))/(max(c)-min(c)) * 100, weighted by pondera; residual NAs imputed via Random Forest (missRanger, pmm k=3)."
+    },
+    {
+      "name": "rezago_escolar_cohorte",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "School delay (cohort)",
+      "description": "Cognitive-factor proxy 1. Standardized school delay within birth cohort: z-score of raw delay (age - years of education - 6) within birth-cohort. Loads negatively on theta_cog (more delay = lower cognitive skill). Measurement noise from idiosyncratic schooling shocks.",
+      "group": "Proxies (cognitive factor)",
+      "origin": "proxy",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Within-cohort z-score of (edad - anios_educ - 6).",
+      "universe": "Age >=15 with defined cohort SD"
+    },
+    {
+      "name": "clima_educativo_hogar",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Educational climate (household)",
+      "description": "Cognitive-factor proxy 2. Mean years of completed education among household adults aged 25+. Captures household learning externalities. Near-universal coverage via hierarchical fallback (household -> agglomerate-period -> national-period mean).",
+      "group": "Proxies (cognitive factor)",
+      "origin": "proxy",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Mean anios_educ of adults 25+ in the household, with hierarchical fallback."
+    },
+    {
+      "name": "emparejamiento_selectivo",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Assortative matching",
+      "description": "Cognitive-factor proxy 3. Partner's education as a signal of latent skill (Becker assortative matching). Observed for couple households (~67%); imputed by age-group x sex x region conditional mean otherwise.",
+      "group": "Proxies (cognitive factor)",
+      "origin": "proxy",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Partner's years of education; imputed by age x sex x region for non-couples."
+    },
+    {
+      "name": "calificacion_norm",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Occupational qualification (normalized)",
+      "description": "Cognitive-factor proxy 4. CNO occupational-qualification level converted to numeric and z-scored over the panel. Structural high-NA share (only EAP with valid occupational history).",
+      "group": "Proxies (cognitive factor)",
+      "origin": "proxy",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Numeric z-score of calificacion (CNO).",
+      "universe": "EAP with occupational history"
+    },
+    {
+      "name": "entropia_estabilidad",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Labour-stability entropy",
+      "description": "Socioemotional-factor proxy 5. 1 - normalized Shannon entropy over the three activity states (Employed/Unemployed/Inactive) across all observed waves. Range [0,1]: 1 = always same state (stable), 0 = maximally turbulent. Proxies Conscientiousness / Emotional Stability.",
+      "group": "Proxies (socioemotional factor)",
+      "origin": "proxy",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "stability = 1 - H/log2(3), H over shares of {E,U,I} across observed waves."
+    },
+    {
+      "name": "residual_vivienda",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Housing-quality residual",
+      "description": "Socioemotional-factor proxy 6. OLS residual of ICH on log income, age, age^2, region, education, year FE. Positive = housing quality exceeds what resources/demographics predict (patience / time preference). R^2 ~ a quarter of ICH variation. Median-imputed by agglomerate x year x quarter where income missing (flag rv_imputado).",
+      "group": "Proxies (socioemotional factor)",
+      "origin": "proxy",
+      "layer": 2,
+      "methodology": "both",
+      "construction": "Residual u_i of ICH_i = b0 + b1 log(income+1) + b2 age + b3 age^2 + region + educ + year + u_i."
+    },
+    {
+      "name": "rv_imputado",
+      "eph_code": null,
+      "type": "logical",
+      "label": "Housing residual imputed flag",
+      "description": "Flag indicating that residual_vivienda was median-imputed (income missing). Carried forward to panel_con_theta.rds.",
+      "group": "Proxies (socioemotional factor)",
+      "origin": "proxy",
+      "layer": 2,
+      "methodology": "both",
+      "values": [
+        {"value": "TRUE", "label_en": "Imputed", "meaning": "residual_vivienda imputed"},
+        {"value": "FALSE", "label_en": "Observed", "meaning": "residual_vivienda from observed income"}
+      ]
+    },
+    {
+      "name": "busqueda_formal",
+      "eph_code": null,
+      "type": "int",
+      "label": "Formal job-search intensity",
+      "description": "Socioemotional-factor proxy 7. Count (0-4) of active formal job-search methods used: presenting to firms, sending CVs/answering ads, consulting employment agencies, visiting job boards in person. Informal channels deliberately excluded. Coded NA (not 0) for the non-unemployed to avoid theta_socio collapsing onto this proxy.",
+      "group": "Proxies (socioemotional factor)",
+      "origin": "proxy",
+      "layer": 2,
+      "methodology": "both",
+      "universe": "Unemployed only (~3.2% of the panel; NA elsewhere by design)",
+      "construction": "Count of four formal search methods among the unemployed."
+    },
+    {
+      "name": "theta_A",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Latent cognitive factor (theta_cog)",
+      "description": "Estimated latent cognitive-skill factor (theta_A / theta_cog) from the heterofactor measurement model identified by the four cognitive proxies (Kotlarski-style identification, FIML estimation). Predictor in the LASSO models. Model A is the selected specification (5/8 criteria); Model B is degenerate.",
+      "group": "Heterofactor (latent factors)",
+      "origin": "factor",
+      "layer": 3,
+      "methodology": "both",
+      "construction": "FIML heterofactor model on the seven proxies; theta_A predicted (06_theta_predichos.rds). Internal aliases: theta_A / thetaA / theta_a."
+    },
+    {
+      "name": "theta_B",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Latent socioemotional factor (theta_socio)",
+      "description": "Estimated latent socioemotional-skill factor (theta_B / theta_socio) from the heterofactor model identified by the three socioemotional proxies. Dominant, highly stable factor (re-estimation r~0.9999). Predictor in the LASSO models.",
+      "group": "Heterofactor (latent factors)",
+      "origin": "factor",
+      "layer": 3,
+      "methodology": "both",
+      "construction": "FIML heterofactor model on the seven proxies; theta_B predicted. Internal aliases: theta_B / thetaB / theta_b."
+    },
+    {
+      "name": "prob_formal_raw_<SUF>_pea",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Raw predicted formality probability (PEA)",
+      "description": "Raw model-predicted probability of formality for the EAP universe, before calibration/bounding, for model <SUF> in {LPM4T, GLM4T, SLS4T}. For LPM/SLS may fall outside [0,1] (flagged); GLM is bounded by construction.",
+      "group": "Model outputs (predicted formality)",
+      "origin": "model_output",
+      "layer": 5,
+      "methodology": null,
+      "universe": "Employed within EAP"
+    },
+    {
+      "name": "prob_formal_<SUF>_pea",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Predicted formality probability (PEA)",
+      "description": "Calibrated/bounded model-predicted probability of formality, EAP universe, model <SUF>. Thresholded with the model's calibrated cutoff (e.g., GLM ~0.510) to produce binary classifications; quarterly rates are weighted means of those classifications.",
+      "group": "Model outputs (predicted formality)",
+      "origin": "model_output",
+      "layer": 5,
+      "methodology": null,
+      "universe": "Employed within EAP"
+    },
+    {
+      "name": "prob_formal_raw_<SUF>_edad",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Raw predicted formality probability (age 18-60)",
+      "description": "Raw predicted probability of formality for the age-18-60 universe, model <SUF>.",
+      "group": "Model outputs (predicted formality)",
+      "origin": "model_output",
+      "layer": 5,
+      "methodology": null,
+      "universe": "Age 18-60"
+    },
+    {
+      "name": "prob_formal_<SUF>_edad",
+      "eph_code": null,
+      "type": "numeric",
+      "label": "Predicted formality probability (age 18-60)",
+      "description": "Calibrated/bounded predicted probability of formality for the age-18-60 universe, model <SUF>.",
+      "group": "Model outputs (predicted formality)",
+      "origin": "model_output",
+      "layer": 5,
+      "methodology": null,
+      "universe": "Age 18-60"
+    },
+    {
+      "name": "tipo_estimacion_pea",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Estimation type (PEA)",
+      "description": "How each EAP observation's formality is obtained. Created in the LPM backcasting stage and inherited unchanged by GLM and SLS. Defines which observations enter each series.",
+      "group": "Model outputs (estimation type)",
+      "origin": "model_output",
+      "layer": 5,
+      "methodology": null,
+      "universe": "EAP",
+      "values": [
+        {"value": "Observado", "label_en": "Observed", "meaning": "Formality directly observed (2023Q4 onward)"},
+        {"value": "Backcasting", "label_en": "Backcasting", "meaning": "Formality predicted by the model (historical)"},
+        {"value": "Potencial_desocupado", "label_en": "Potential unemployed", "meaning": "Unemployed assigned a potential-formality prediction"},
+        {"value": "No_aplica", "label_en": "Not applicable", "meaning": "Out of universe"},
+        {"value": "Sin_theta", "label_en": "No theta", "meaning": "Missing latent factor; not predictable"}
+      ]
+    },
+    {
+      "name": "tipo_estimacion_edad",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Estimation type (age 18-60)",
+      "description": "Estimation type for the age-18-60 universe; like tipo_estimacion_pea but adds the potential-inactive category.",
+      "group": "Model outputs (estimation type)",
+      "origin": "model_output",
+      "layer": 5,
+      "methodology": null,
+      "universe": "Age 18-60",
+      "values": [
+        {"value": "Observado", "label_en": "Observed", "meaning": "Formality directly observed"},
+        {"value": "Backcasting", "label_en": "Backcasting", "meaning": "Formality predicted by the model"},
+        {"value": "Potencial_desocupado", "label_en": "Potential unemployed", "meaning": "Unemployed potential-formality prediction"},
+        {"value": "Potencial_inactivo", "label_en": "Potential inactive", "meaning": "Inactive (18-60) potential-formality prediction"},
+        {"value": "No_aplica", "label_en": "Not applicable", "meaning": "Out of universe"},
+        {"value": "Sin_theta", "label_en": "No theta", "meaning": "Missing latent factor"}
+      ]
+    },
+    {
+      "name": "formalidad_hibrida_<SUF>_pea",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Hybrid formality (PEA)",
+      "description": "Hybrid formality series, EAP universe, model <SUF>. Uses observed formality where available (2023Q4 onward) and the model's backcast elsewhere. The paper's headline measure; bridges the redesign break.",
+      "group": "Model outputs (hybrid variable)",
+      "origin": "model_output",
+      "layer": 5,
+      "methodology": null,
+      "universe": "Employed within EAP",
+      "construction": "case_when: observed formality if available, else model prediction (Backcasting); see 08c_reporte_hibrido_*.R.",
+      "values": [
+        {"value": "Formal", "label_en": "Formal", "meaning": "Classified formal"},
+        {"value": "Informal", "label_en": "Informal", "meaning": "Classified informal"}
+      ]
+    },
+    {
+      "name": "fuente_hibrida_<SUF>_pea",
+      "eph_code": null,
+      "type": "factor",
+      "label": "Hybrid source (PEA)",
+      "description": "Provenance of each hybrid formality value: observed historical record vs model backcast. Quantifies the coverage expansion contributed by prediction.",
+      "group": "Model outputs (hybrid variable)",
+      "origin": "model_output",
+      "layer": 5,
+      "methodology": null,
+      "universe": "Employed within EAP",
+      "values": [
+        {"value": "Observado", "label_en": "Observed", "meaning": "From the observed (post-redesign) record"},
+        {"value": "Backcasting", "label_en": "Backcasting", "meaning": "From the model prediction"}
+      ]
+    }
+  ],
+  "value_label_sets": {
+    "seccion_levels": {
+      "description": "Economic-section levels for seccion / seccion_ocupado / seccion_desocupado (ES value -> EN label).",
+      "values": [
+        {"value": "Admin Publica y Defensa", "label_en": "Public Admin. & Defence"},
+        {"value": "Agro y Mineria", "label_en": "Agriculture & Mining"},
+        {"value": "Comercio", "label_en": "Commerce"},
+        {"value": "Construccion", "label_en": "Construction"},
+        {"value": "Ensenanza", "label_en": "Teaching"},
+        {"value": "Financieras e Inmobiliarias", "label_en": "Finance & Real Estate"},
+        {"value": "Hoteleria y Gastronomia", "label_en": "Hotels & Restaurants"},
+        {"value": "Industria", "label_en": "Industry"},
+        {"value": "Informatica y Comunicaciones", "label_en": "ICT"},
+        {"value": "Organismos Extraterritoriales", "label_en": "Extraterritorial Orgs."},
+        {"value": "Otros/Desconocido", "label_en": "Other/Unknown"},
+        {"value": "Profesionales y Administrativas", "label_en": "Professional & Admin."},
+        {"value": "Salud", "label_en": "Health"},
+        {"value": "Servicio Domestico", "label_en": "Domestic Service"},
+        {"value": "Servicios Personales y Comunitarios", "label_en": "Personal & Community Svc."},
+        {"value": "Transporte", "label_en": "Transport"},
+        {"value": "No aplica (No PEA)", "label_en": "N/A (Out of Labour Force)"},
+        {"value": "Sin Experiencia Previa", "label_en": "No Prior Experience"}
+      ]
+    },
+    "calificacion_levels": {
+      "description": "Occupational-qualification levels for calificacion / calificacion_ocupado / calificacion_desocupado (ES value -> EN label).",
+      "values": [
+        {"value": "Anomalo", "label_en": "Anomalous"},
+        {"value": "No calificado", "label_en": "Unskilled"},
+        {"value": "Ns/Nc", "label_en": "DK/NR"},
+        {"value": "Operativo", "label_en": "Operative"},
+        {"value": "Profesional", "label_en": "Professional"},
+        {"value": "Tecnico", "label_en": "Technical"},
+        {"value": "No aplica (No PEA)", "label_en": "N/A (Out of Labour Force)"},
+        {"value": "Sin Calificacion", "label_en": "Unclassified"}
+      ]
+    }
+  }
+}

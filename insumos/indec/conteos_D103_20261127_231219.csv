@@ -1,0 +1,1553 @@
+trimestre,fuente,universo,variable,codigo,variable2,codigo2,n,suma_pondera
+2016_T4,microdato,todos,ESTADO,3,"","",24294,10976316
+2016_T4,microdato,todos,ESTADO,1,"","",23600,11459250
+2016_T4,microdato,todos,ESTADO,4,"","",8583,3926013
+2016_T4,microdato,todos,ESTADO,2,"","",1605,937341
+2016_T4,microdato,todos,ESTADO,0,"","",72,45910
+2016_T4,microdato,ocupados,CAT_OCUP,3,PP07H,2,5727,2900877
+2016_T4,microdato,ocupados,CAT_OCUP,3,PP07H,1,12070,5736414
+2016_T4,microdato,ocupados,CAT_OCUP,2,PP07H,0,4771,2330049
+2016_T4,microdato,ocupados,CAT_OCUP,4,PP07H,0,130,59201
+2016_T4,microdato,ocupados,CAT_OCUP,1,PP07H,0,900,432400
+2016_T4,microdato,ocupados,CAT_OCUP,3,PP07H,(vacia),1,108
+2016_T4,microdato,ocupados,CAT_OCUP,2,PP07H,2,1,201
+2016_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17728,8558264
+2016_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,4751,2305832
+2016_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,130,59201
+2016_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,899,430640
+2016_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,70,79135
+2016_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,21,24418
+2016_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,1760
+2016_T4,microdato,asalariados,PP07H,2,IMPUTA,0,5686,2856729
+2016_T4,microdato,asalariados,PP07H,1,IMPUTA,0,12042,5701535
+2016_T4,microdato,asalariados,PP07H,2,IMPUTA,1,41,44148
+2016_T4,microdato,asalariados,PP07H,1,IMPUTA,1,28,34879
+2016_T4,microdato,asalariados,PP07H,(vacia),IMPUTA,1,1,108
+2016_T4,capa2,todos,condicion_actividad,Inactivo,"","",24294,10976316
+2016_T4,capa2,todos,condicion_actividad,Ocupado,"","",23600,11459250
+2016_T4,capa2,todos,condicion_actividad,Menor,"","",8583,3926013
+2016_T4,capa2,todos,condicion_actividad,Desocupado,"","",1605,937341
+2016_T4,capa2,todos,condicion_actividad,No respuesta,"","",72,45910
+2016_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5727,2900877
+2016_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,12070,5736414
+2016_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4771,2330049
+2016_T4,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,130,59201
+2016_T4,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,900,432400
+2016_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,(NA),1,108
+2016_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No,1,201
+2016_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5727,2900877
+2016_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,12070,5736414
+2016_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4771,2330049
+2016_T4,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,130,59201
+2016_T4,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,900,432400
+2016_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,(NA),1,108
+2016_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No formal,1,201
+2017_T1,microdato,todos,ESTADO,3,"","",24588,10873696
+2017_T1,microdato,todos,ESTADO,4,"","",8690,4024888
+2017_T1,microdato,todos,ESTADO,1,"","",23515,11328384
+2017_T1,microdato,todos,ESTADO,2,"","",1827,1149128
+2017_T1,microdato,todos,ESTADO,0,"","",55,40401
+2017_T1,microdato,ocupados,CAT_OCUP,3,PP07H,2,5645,2801985
+2017_T1,microdato,ocupados,CAT_OCUP,2,PP07H,0,4909,2375998
+2017_T1,microdato,ocupados,CAT_OCUP,3,PP07H,1,11803,5600040
+2017_T1,microdato,ocupados,CAT_OCUP,1,PP07H,0,989,459294
+2017_T1,microdato,ocupados,CAT_OCUP,4,PP07H,0,169,91067
+2017_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17380,8316479
+2017_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,4883,2341324
+2017_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,987,455478
+2017_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,169,91067
+2017_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,68,85546
+2017_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,26,34674
+2017_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,2,3816
+2017_T1,microdato,asalariados,PP07H,2,IMPUTA,0,5601,2749392
+2017_T1,microdato,asalariados,PP07H,1,IMPUTA,0,11779,5567087
+2017_T1,microdato,asalariados,PP07H,2,IMPUTA,1,44,52593
+2017_T1,microdato,asalariados,PP07H,1,IMPUTA,1,24,32953
+2017_T1,capa2,todos,condicion_actividad,Inactivo,"","",24588,10873696
+2017_T1,capa2,todos,condicion_actividad,Menor,"","",8690,4024888
+2017_T1,capa2,todos,condicion_actividad,Ocupado,"","",23515,11328384
+2017_T1,capa2,todos,condicion_actividad,Desocupado,"","",1827,1149128
+2017_T1,capa2,todos,condicion_actividad,No respuesta,"","",55,40401
+2017_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5645,2801985
+2017_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4909,2375998
+2017_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,11803,5600040
+2017_T1,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,989,459294
+2017_T1,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,169,91067
+2017_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5645,2801985
+2017_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4909,2375998
+2017_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,11803,5600040
+2017_T1,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,989,459294
+2017_T1,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,169,91067
+2017_T2,microdato,todos,ESTADO,3,"","",24771,10863397
+2017_T2,microdato,todos,ESTADO,1,"","",24238,11394821
+2017_T2,microdato,todos,ESTADO,4,"","",8812,4083344
+2017_T2,microdato,todos,ESTADO,2,"","",1860,1088449
+2017_T2,microdato,todos,ESTADO,0,"","",74,56438
+2017_T2,microdato,ocupados,CAT_OCUP,3,PP07H,1,12197,5670418
+2017_T2,microdato,ocupados,CAT_OCUP,3,PP07H,2,5853,2889171
+2017_T2,microdato,ocupados,CAT_OCUP,2,PP07H,0,5012,2322709
+2017_T2,microdato,ocupados,CAT_OCUP,1,PP07H,0,988,435083
+2017_T2,microdato,ocupados,CAT_OCUP,4,PP07H,0,186,76281
+2017_T2,microdato,ocupados,CAT_OCUP,2,PP07H,2,1,132
+2017_T2,microdato,ocupados,CAT_OCUP,2,PP07H,9,1,1027
+2017_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17989,8486709
+2017_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,4997,2307684
+2017_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,986,432520
+2017_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,186,76281
+2017_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,61,72880
+2017_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,17,16184
+2017_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,2,2563
+2017_T2,microdato,asalariados,PP07H,1,IMPUTA,0,12176,5649516
+2017_T2,microdato,asalariados,PP07H,2,IMPUTA,0,5813,2837193
+2017_T2,microdato,asalariados,PP07H,1,IMPUTA,1,21,20902
+2017_T2,microdato,asalariados,PP07H,2,IMPUTA,1,40,51978
+2017_T2,capa2,todos,condicion_actividad,Inactivo,"","",24771,10863397
+2017_T2,capa2,todos,condicion_actividad,Ocupado,"","",24238,11394821
+2017_T2,capa2,todos,condicion_actividad,Menor,"","",8812,4083344
+2017_T2,capa2,todos,condicion_actividad,Desocupado,"","",1860,1088449
+2017_T2,capa2,todos,condicion_actividad,No respuesta,"","",74,56438
+2017_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,12197,5670418
+2017_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5853,2889171
+2017_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,5012,2322709
+2017_T2,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,988,435083
+2017_T2,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,186,76281
+2017_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No,1,132
+2017_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,Ns/Nr,1,1027
+2017_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,12197,5670418
+2017_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5853,2889171
+2017_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,5012,2322709
+2017_T2,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,988,435083
+2017_T2,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,186,76281
+2017_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No formal,1,132
+2017_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,(NA),1,1027
+2017_T3,microdato,todos,ESTADO,4,"","",8469,3984285
+2017_T3,microdato,todos,ESTADO,3,"","",24241,10786262
+2017_T3,microdato,todos,ESTADO,1,"","",24183,11692705
+2017_T3,microdato,todos,ESTADO,2,"","",1770,1058124
+2017_T3,microdato,todos,ESTADO,0,"","",58,36763
+2017_T3,microdato,ocupados,CAT_OCUP,2,PP07H,0,4976,2470481
+2017_T3,microdato,ocupados,CAT_OCUP,3,PP07H,1,12114,5708877
+2017_T3,microdato,ocupados,CAT_OCUP,3,PP07H,2,5960,2997548
+2017_T3,microdato,ocupados,CAT_OCUP,1,PP07H,0,982,449572
+2017_T3,microdato,ocupados,CAT_OCUP,4,PP07H,0,151,66227
+2017_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,4964,2453272
+2017_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,18005,8633282
+2017_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,981,448591
+2017_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,151,66227
+2017_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,69,73143
+2017_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,12,17209
+2017_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,981
+2017_T3,microdato,asalariados,PP07H,1,IMPUTA,0,12095,5694632
+2017_T3,microdato,asalariados,PP07H,2,IMPUTA,0,5910,2938650
+2017_T3,microdato,asalariados,PP07H,2,IMPUTA,1,50,58898
+2017_T3,microdato,asalariados,PP07H,1,IMPUTA,1,19,14245
+2017_T3,capa2,todos,condicion_actividad,Menor,"","",8469,3984285
+2017_T3,capa2,todos,condicion_actividad,Inactivo,"","",24241,10786262
+2017_T3,capa2,todos,condicion_actividad,Ocupado,"","",24183,11692705
+2017_T3,capa2,todos,condicion_actividad,Desocupado,"","",1770,1058124
+2017_T3,capa2,todos,condicion_actividad,No respuesta,"","",58,36763
+2017_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4976,2470481
+2017_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,12114,5708877
+2017_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5960,2997548
+2017_T3,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,982,449572
+2017_T3,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,151,66227
+2017_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4976,2470481
+2017_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,12114,5708877
+2017_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5960,2997548
+2017_T3,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,982,449572
+2017_T3,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,151,66227
+2017_T4,microdato,todos,ESTADO,4,"","",8369,4008200
+2017_T4,microdato,todos,ESTADO,1,"","",24383,11892404
+2017_T4,microdato,todos,ESTADO,3,"","",23797,10766928
+2017_T4,microdato,todos,ESTADO,2,"","",1588,925548
+2017_T4,microdato,todos,ESTADO,0,"","",44,35420
+2017_T4,microdato,ocupados,CAT_OCUP,3,PP07H,1,12192,5849233
+2017_T4,microdato,ocupados,CAT_OCUP,2,PP07H,0,5040,2515912
+2017_T4,microdato,ocupados,CAT_OCUP,3,PP07H,2,6051,3048223
+2017_T4,microdato,ocupados,CAT_OCUP,1,PP07H,0,963,430177
+2017_T4,microdato,ocupados,CAT_OCUP,4,PP07H,0,137,48859
+2017_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,18177,8819568
+2017_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,5023,2497768
+2017_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,961,426526
+2017_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,17,18144
+2017_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,137,48859
+2017_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,64,77202
+2017_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),2,686
+2017_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,2,3651
+2017_T4,microdato,asalariados,PP07H,1,IMPUTA,0,12172,5825258
+2017_T4,microdato,asalariados,PP07H,2,IMPUTA,0,6005,2994310
+2017_T4,microdato,asalariados,PP07H,2,IMPUTA,1,46,53913
+2017_T4,microdato,asalariados,PP07H,1,IMPUTA,1,18,23289
+2017_T4,microdato,asalariados,PP07H,1,IMPUTA,(vacia),2,686
+2017_T4,capa2,todos,condicion_actividad,Menor,"","",8369,4008200
+2017_T4,capa2,todos,condicion_actividad,Ocupado,"","",24383,11892404
+2017_T4,capa2,todos,condicion_actividad,Inactivo,"","",23797,10766928
+2017_T4,capa2,todos,condicion_actividad,Desocupado,"","",1588,925548
+2017_T4,capa2,todos,condicion_actividad,No respuesta,"","",44,35420
+2017_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,12192,5849233
+2017_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,5040,2515912
+2017_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,6051,3048223
+2017_T4,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,963,430177
+2017_T4,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,137,48859
+2017_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,12192,5849233
+2017_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,5040,2515912
+2017_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,6051,3048223
+2017_T4,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,963,430177
+2017_T4,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,137,48859
+2018_T1,microdato,todos,ESTADO,4,"","",8393,3992696
+2018_T1,microdato,todos,ESTADO,3,"","",23565,10730580
+2018_T1,microdato,todos,ESTADO,1,"","",23995,11748893
+2018_T1,microdato,todos,ESTADO,2,"","",1927,1182949
+2018_T1,microdato,todos,ESTADO,0,"","",71,44864
+2018_T1,microdato,ocupados,CAT_OCUP,1,PP07H,0,980,433614
+2018_T1,microdato,ocupados,CAT_OCUP,2,PP07H,0,4871,2406748
+2018_T1,microdato,ocupados,CAT_OCUP,3,PP07H,2,5991,2995476
+2018_T1,microdato,ocupados,CAT_OCUP,3,PP07H,1,11988,5843222
+2018_T1,microdato,ocupados,CAT_OCUP,4,PP07H,0,165,69833
+2018_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,980,433614
+2018_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,4845,2372376
+2018_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17916,8762374
+2018_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,165,69833
+2018_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,63,76324
+2018_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,26,34372
+2018_T1,microdato,asalariados,PP07H,2,IMPUTA,0,5952,2950343
+2018_T1,microdato,asalariados,PP07H,1,IMPUTA,0,11964,5812031
+2018_T1,microdato,asalariados,PP07H,2,IMPUTA,1,39,45133
+2018_T1,microdato,asalariados,PP07H,1,IMPUTA,1,24,31191
+2018_T1,capa2,todos,condicion_actividad,Menor,"","",8393,3992696
+2018_T1,capa2,todos,condicion_actividad,Inactivo,"","",23565,10730580
+2018_T1,capa2,todos,condicion_actividad,Ocupado,"","",23995,11748893
+2018_T1,capa2,todos,condicion_actividad,Desocupado,"","",1927,1182949
+2018_T1,capa2,todos,condicion_actividad,No respuesta,"","",71,44864
+2018_T1,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,980,433614
+2018_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4871,2406748
+2018_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5991,2995476
+2018_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,11988,5843222
+2018_T1,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,165,69833
+2018_T1,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,980,433614
+2018_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4871,2406748
+2018_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5991,2995476
+2018_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,11988,5843222
+2018_T1,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,165,69833
+2018_T2,microdato,todos,ESTADO,1,"","",23686,11642340
+2018_T2,microdato,todos,ESTADO,3,"","",23555,10793372
+2018_T2,microdato,todos,ESTADO,2,"","",1982,1239002
+2018_T2,microdato,todos,ESTADO,4,"","",8539,4023174
+2018_T2,microdato,todos,ESTADO,0,"","",73,70575
+2018_T2,microdato,ocupados,CAT_OCUP,2,PP07H,0,5011,2481334
+2018_T2,microdato,ocupados,CAT_OCUP,3,PP07H,2,5916,2948888
+2018_T2,microdato,ocupados,CAT_OCUP,3,PP07H,1,11644,5660772
+2018_T2,microdato,ocupados,CAT_OCUP,1,PP07H,0,947,472709
+2018_T2,microdato,ocupados,CAT_OCUP,4,PP07H,0,168,78637
+2018_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,4984,2445313
+2018_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17499,8545377
+2018_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,945,468682
+2018_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,167,76713
+2018_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,61,64283
+2018_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,27,36021
+2018_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,2,4027
+2018_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,1,1924
+2018_T2,microdato,asalariados,PP07H,2,IMPUTA,0,5874,2900267
+2018_T2,microdato,asalariados,PP07H,1,IMPUTA,0,11625,5645110
+2018_T2,microdato,asalariados,PP07H,1,IMPUTA,1,19,15662
+2018_T2,microdato,asalariados,PP07H,2,IMPUTA,1,42,48621
+2018_T2,capa2,todos,condicion_actividad,Ocupado,"","",23686,11642340
+2018_T2,capa2,todos,condicion_actividad,Inactivo,"","",23555,10793372
+2018_T2,capa2,todos,condicion_actividad,Desocupado,"","",1982,1239002
+2018_T2,capa2,todos,condicion_actividad,Menor,"","",8539,4023174
+2018_T2,capa2,todos,condicion_actividad,No respuesta,"","",73,70575
+2018_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,5011,2481334
+2018_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5916,2948888
+2018_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,11644,5660772
+2018_T2,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,947,472709
+2018_T2,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,168,78637
+2018_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,5011,2481334
+2018_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5916,2948888
+2018_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,11644,5660772
+2018_T2,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,947,472709
+2018_T2,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,168,78637
+2018_T3,microdato,todos,ESTADO,3,"","",23167,10813102
+2018_T3,microdato,todos,ESTADO,2,"","",1870,1167777
+2018_T3,microdato,todos,ESTADO,1,"","",23398,11822024
+2018_T3,microdato,todos,ESTADO,4,"","",8384,3998462
+2018_T3,microdato,todos,ESTADO,0,"","",60,40151
+2018_T3,microdato,ocupados,CAT_OCUP,3,PP07H,2,5938,3009430
+2018_T3,microdato,ocupados,CAT_OCUP,2,PP07H,0,4958,2531269
+2018_T3,microdato,ocupados,CAT_OCUP,3,PP07H,1,11428,5751870
+2018_T3,microdato,ocupados,CAT_OCUP,1,PP07H,0,934,469030
+2018_T3,microdato,ocupados,CAT_OCUP,4,PP07H,0,140,60425
+2018_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17321,8704921
+2018_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,4942,2511761
+2018_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,932,466460
+2018_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,139,59949
+2018_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,16,19508
+2018_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,45,56379
+2018_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,2,2570
+2018_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,1,476
+2018_T3,microdato,asalariados,PP07H,2,IMPUTA,0,5916,2986761
+2018_T3,microdato,asalariados,PP07H,1,IMPUTA,0,11405,5718160
+2018_T3,microdato,asalariados,PP07H,2,IMPUTA,1,22,22669
+2018_T3,microdato,asalariados,PP07H,1,IMPUTA,1,23,33710
+2018_T3,capa2,todos,condicion_actividad,Inactivo,"","",23167,10813102
+2018_T3,capa2,todos,condicion_actividad,Desocupado,"","",1870,1167777
+2018_T3,capa2,todos,condicion_actividad,Ocupado,"","",23398,11822024
+2018_T3,capa2,todos,condicion_actividad,Menor,"","",8384,3998462
+2018_T3,capa2,todos,condicion_actividad,No respuesta,"","",60,40151
+2018_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5938,3009430
+2018_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4958,2531269
+2018_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,11428,5751870
+2018_T3,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,934,469030
+2018_T3,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,140,60425
+2018_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5938,3009430
+2018_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4958,2531269
+2018_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,11428,5751870
+2018_T3,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,934,469030
+2018_T3,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,140,60425
+2018_T4,microdato,todos,ESTADO,2,"","",1957,1185104
+2018_T4,microdato,todos,ESTADO,3,"","",23245,10873673
+2018_T4,microdato,todos,ESTADO,4,"","",8398,4020840
+2018_T4,microdato,todos,ESTADO,1,"","",23733,11793397
+2018_T4,microdato,todos,ESTADO,0,"","",85,41296
+2018_T4,microdato,ocupados,CAT_OCUP,3,PP07H,1,11511,5687607
+2018_T4,microdato,ocupados,CAT_OCUP,1,PP07H,0,995,462115
+2018_T4,microdato,ocupados,CAT_OCUP,2,PP07H,0,4916,2488765
+2018_T4,microdato,ocupados,CAT_OCUP,3,PP07H,2,6161,3102119
+2018_T4,microdato,ocupados,CAT_OCUP,4,PP07H,0,149,52725
+2018_T4,microdato,ocupados,CAT_OCUP,2,PP07H,2,1,66
+2018_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17625,8732942
+2018_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,993,460821
+2018_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,4895,2459949
+2018_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,149,52725
+2018_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,22,28882
+2018_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,47,56784
+2018_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,2,1294
+2018_T4,microdato,asalariados,PP07H,1,IMPUTA,0,11491,5663966
+2018_T4,microdato,asalariados,PP07H,2,IMPUTA,0,6134,3068976
+2018_T4,microdato,asalariados,PP07H,2,IMPUTA,1,27,33143
+2018_T4,microdato,asalariados,PP07H,1,IMPUTA,1,20,23641
+2018_T4,capa2,todos,condicion_actividad,Desocupado,"","",1957,1185104
+2018_T4,capa2,todos,condicion_actividad,Inactivo,"","",23245,10873673
+2018_T4,capa2,todos,condicion_actividad,Menor,"","",8398,4020840
+2018_T4,capa2,todos,condicion_actividad,Ocupado,"","",23733,11793397
+2018_T4,capa2,todos,condicion_actividad,No respuesta,"","",85,41296
+2018_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,11511,5687607
+2018_T4,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,995,462115
+2018_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4916,2488765
+2018_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,6161,3102119
+2018_T4,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,149,52725
+2018_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No,1,66
+2018_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,11511,5687607
+2018_T4,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,995,462115
+2018_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4916,2488765
+2018_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,6161,3102119
+2018_T4,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,149,52725
+2018_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No formal,1,66
+2019_T1,microdato,todos,ESTADO,3,"","",24173,10985576
+2019_T1,microdato,todos,ESTADO,4,"","",8525,3933446
+2019_T1,microdato,todos,ESTADO,1,"","",24196,11947317
+2019_T1,microdato,todos,ESTADO,2,"","",2364,1338113
+2019_T1,microdato,todos,ESTADO,0,"","",111,56179
+2019_T1,microdato,ocupados,CAT_OCUP,3,PP07H,2,6187,3118028
+2019_T1,microdato,ocupados,CAT_OCUP,2,PP07H,0,5065,2544172
+2019_T1,microdato,ocupados,CAT_OCUP,3,PP07H,1,11827,5784961
+2019_T1,microdato,ocupados,CAT_OCUP,1,PP07H,0,949,430617
+2019_T1,microdato,ocupados,CAT_OCUP,4,PP07H,0,168,69539
+2019_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17962,8829524
+2019_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,5047,2520634
+2019_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,949,430617
+2019_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,167,69425
+2019_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,52,73465
+2019_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,18,23538
+2019_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,1,114
+2019_T1,microdato,asalariados,PP07H,2,IMPUTA,0,6159,3081902
+2019_T1,microdato,asalariados,PP07H,1,IMPUTA,0,11803,5747622
+2019_T1,microdato,asalariados,PP07H,2,IMPUTA,1,28,36126
+2019_T1,microdato,asalariados,PP07H,1,IMPUTA,1,24,37339
+2019_T1,capa2,todos,condicion_actividad,Inactivo,"","",24173,10985576
+2019_T1,capa2,todos,condicion_actividad,Menor,"","",8525,3933446
+2019_T1,capa2,todos,condicion_actividad,Ocupado,"","",24196,11947317
+2019_T1,capa2,todos,condicion_actividad,Desocupado,"","",2364,1338113
+2019_T1,capa2,todos,condicion_actividad,No respuesta,"","",111,56179
+2019_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,6187,3118028
+2019_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,5065,2544172
+2019_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,11827,5784961
+2019_T1,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,949,430617
+2019_T1,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,168,69539
+2019_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,6187,3118028
+2019_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,5065,2544172
+2019_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,11827,5784961
+2019_T1,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,949,430617
+2019_T1,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,168,69539
+2019_T2,microdato,todos,ESTADO,1,"","",24365,12073393
+2019_T2,microdato,todos,ESTADO,2,"","",2405,1437893
+2019_T2,microdato,todos,ESTADO,3,"","",23869,10839293
+2019_T2,microdato,todos,ESTADO,4,"","",8552,3919726
+2019_T2,microdato,todos,ESTADO,0,"","",67,59887
+2019_T2,microdato,ocupados,CAT_OCUP,3,PP07H,1,11781,5862557
+2019_T2,microdato,ocupados,CAT_OCUP,3,PP07H,2,6214,3089283
+2019_T2,microdato,ocupados,CAT_OCUP,2,PP07H,0,5266,2628858
+2019_T2,microdato,ocupados,CAT_OCUP,1,PP07H,0,940,416323
+2019_T2,microdato,ocupados,CAT_OCUP,4,PP07H,0,164,76372
+2019_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17944,8886835
+2019_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,5252,2606452
+2019_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,938,412062
+2019_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,14,22406
+2019_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,164,76372
+2019_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,51,65005
+2019_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,2,4261
+2019_T2,microdato,asalariados,PP07H,1,IMPUTA,0,11764,5836517
+2019_T2,microdato,asalariados,PP07H,2,IMPUTA,0,6180,3050318
+2019_T2,microdato,asalariados,PP07H,2,IMPUTA,1,34,38965
+2019_T2,microdato,asalariados,PP07H,1,IMPUTA,1,17,26040
+2019_T2,capa2,todos,condicion_actividad,Ocupado,"","",24365,12073393
+2019_T2,capa2,todos,condicion_actividad,Desocupado,"","",2405,1437893
+2019_T2,capa2,todos,condicion_actividad,Inactivo,"","",23869,10839293
+2019_T2,capa2,todos,condicion_actividad,Menor,"","",8552,3919726
+2019_T2,capa2,todos,condicion_actividad,No respuesta,"","",67,59887
+2019_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,11781,5862557
+2019_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,6214,3089283
+2019_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,5266,2628858
+2019_T2,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,940,416323
+2019_T2,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,164,76372
+2019_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,11781,5862557
+2019_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,6214,3089283
+2019_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,5266,2628858
+2019_T2,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,940,416323
+2019_T2,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,164,76372
+2019_T3,microdato,todos,ESTADO,1,"","",23851,11933503
+2019_T3,microdato,todos,ESTADO,3,"","",22850,10732570
+2019_T3,microdato,todos,ESTADO,4,"","",8332,3973687
+2019_T3,microdato,todos,ESTADO,2,"","",2124,1287362
+2019_T3,microdato,todos,ESTADO,0,"","",72,62006
+2019_T3,microdato,ocupados,CAT_OCUP,3,PP07H,1,11285,5636442
+2019_T3,microdato,ocupados,CAT_OCUP,3,PP07H,2,6064,3032267
+2019_T3,microdato,ocupados,CAT_OCUP,2,PP07H,0,5397,2727228
+2019_T3,microdato,ocupados,CAT_OCUP,4,PP07H,0,154,67583
+2019_T3,microdato,ocupados,CAT_OCUP,1,PP07H,0,951,469983
+2019_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17306,8615304
+2019_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,5390,2719652
+2019_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,154,67583
+2019_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,950,468744
+2019_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,43,53405
+2019_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,7,7576
+2019_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,1239
+2019_T3,microdato,asalariados,PP07H,1,IMPUTA,0,11268,5615860
+2019_T3,microdato,asalariados,PP07H,2,IMPUTA,0,6038,2999444
+2019_T3,microdato,asalariados,PP07H,2,IMPUTA,1,26,32823
+2019_T3,microdato,asalariados,PP07H,1,IMPUTA,1,17,20582
+2019_T3,capa2,todos,condicion_actividad,Ocupado,"","",23851,11933503
+2019_T3,capa2,todos,condicion_actividad,Inactivo,"","",22850,10732570
+2019_T3,capa2,todos,condicion_actividad,Menor,"","",8332,3973687
+2019_T3,capa2,todos,condicion_actividad,Desocupado,"","",2124,1287362
+2019_T3,capa2,todos,condicion_actividad,No respuesta,"","",72,62006
+2019_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,11285,5636442
+2019_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,6064,3032267
+2019_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,5397,2727228
+2019_T3,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,154,67583
+2019_T3,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,951,469983
+2019_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,11285,5636442
+2019_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,6064,3032267
+2019_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,5397,2727228
+2019_T3,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,154,67583
+2019_T3,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,951,469983
+2019_T4,microdato,todos,ESTADO,1,"","",24441,12240119
+2019_T4,microdato,todos,ESTADO,4,"","",8475,3977014
+2019_T4,microdato,todos,ESTADO,3,"","",23530,11010018
+2019_T4,microdato,todos,ESTADO,2,"","",2031,1195584
+2019_T4,microdato,todos,ESTADO,0,"","",42,45983
+2019_T4,microdato,ocupados,CAT_OCUP,3,PP07H,2,6410,3186933
+2019_T4,microdato,ocupados,CAT_OCUP,2,PP07H,0,5329,2775340
+2019_T4,microdato,ocupados,CAT_OCUP,3,PP07H,1,11543,5700314
+2019_T4,microdato,ocupados,CAT_OCUP,1,PP07H,0,1000,509561
+2019_T4,microdato,ocupados,CAT_OCUP,4,PP07H,0,159,67971
+2019_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,17907,8840094
+2019_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,5321,2762822
+2019_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,999,508621
+2019_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,159,67971
+2019_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,46,47153
+2019_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,8,12518
+2019_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,940
+2019_T4,microdato,asalariados,PP07H,2,IMPUTA,0,6380,3159713
+2019_T4,microdato,asalariados,PP07H,1,IMPUTA,0,11527,5680381
+2019_T4,microdato,asalariados,PP07H,2,IMPUTA,1,30,27220
+2019_T4,microdato,asalariados,PP07H,1,IMPUTA,1,16,19933
+2019_T4,capa2,todos,condicion_actividad,Ocupado,"","",24441,12240119
+2019_T4,capa2,todos,condicion_actividad,Menor,"","",8475,3977014
+2019_T4,capa2,todos,condicion_actividad,Inactivo,"","",23530,11010018
+2019_T4,capa2,todos,condicion_actividad,Desocupado,"","",2031,1195584
+2019_T4,capa2,todos,condicion_actividad,No respuesta,"","",42,45983
+2019_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,6410,3186933
+2019_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,5329,2775340
+2019_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,11543,5700314
+2019_T4,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,1000,509561
+2019_T4,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,159,67971
+2019_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,6410,3186933
+2019_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,5329,2775340
+2019_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,11543,5700314
+2019_T4,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,1000,509561
+2019_T4,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,159,67971
+2020_T1,microdato,todos,ESTADO,3,"","",21093,11150078
+2020_T1,microdato,todos,ESTADO,4,"","",7303,3852107
+2020_T1,microdato,todos,ESTADO,1,"","",21139,12045200
+2020_T1,microdato,todos,ESTADO,2,"","",2011,1394118
+2020_T1,microdato,todos,ESTADO,0,"","",97,95827
+2020_T1,microdato,ocupados,CAT_OCUP,2,PP07H,0,4649,2683581
+2020_T1,microdato,ocupados,CAT_OCUP,3,PP07H,2,5492,3166006
+2020_T1,microdato,ocupados,CAT_OCUP,3,PP07H,1,10070,5689198
+2020_T1,microdato,ocupados,CAT_OCUP,1,PP07H,0,767,426606
+2020_T1,microdato,ocupados,CAT_OCUP,4,PP07H,0,161,79809
+2020_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,4638,2672306
+2020_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,15515,8792930
+2020_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,767,426606
+2020_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,11,11275
+2020_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,47,62274
+2020_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,161,79809
+2020_T1,microdato,asalariados,PP07H,2,IMPUTA,0,5463,3120418
+2020_T1,microdato,asalariados,PP07H,1,IMPUTA,0,10052,5672512
+2020_T1,microdato,asalariados,PP07H,2,IMPUTA,1,29,45588
+2020_T1,microdato,asalariados,PP07H,1,IMPUTA,1,18,16686
+2020_T1,capa2,todos,condicion_actividad,Inactivo,"","",21093,11150078
+2020_T1,capa2,todos,condicion_actividad,Menor,"","",7303,3852107
+2020_T1,capa2,todos,condicion_actividad,Ocupado,"","",21139,12045200
+2020_T1,capa2,todos,condicion_actividad,Desocupado,"","",2011,1394118
+2020_T1,capa2,todos,condicion_actividad,No respuesta,"","",97,95827
+2020_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4649,2683581
+2020_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5492,3166006
+2020_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,10070,5689198
+2020_T1,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,767,426606
+2020_T1,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,161,79809
+2020_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4649,2683581
+2020_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5492,3166006
+2020_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,10070,5689198
+2020_T1,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,767,426606
+2020_T1,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,161,79809
+2020_T2,microdato,todos,ESTADO,3,"","",17612,13232054
+2020_T2,microdato,todos,ESTADO,4,"","",5089,4332739
+2020_T2,microdato,todos,ESTADO,1,"","",12803,9546080
+2020_T2,microdato,todos,ESTADO,2,"","",1563,1436591
+2020_T2,microdato,todos,ESTADO,0,"","",65,57313
+2020_T2,microdato,ocupados,CAT_OCUP,3,PP07H,2,2590,1750617
+2020_T2,microdato,ocupados,CAT_OCUP,3,PP07H,1,7013,5594237
+2020_T2,microdato,ocupados,CAT_OCUP,2,PP07H,0,2726,1894599
+2020_T2,microdato,ocupados,CAT_OCUP,1,PP07H,0,401,243605
+2020_T2,microdato,ocupados,CAT_OCUP,4,PP07H,0,73,63022
+2020_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,9578,7324908
+2020_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,2713,1887712
+2020_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,400,237601
+2020_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,73,63022
+2020_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,13,6887
+2020_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,25,19946
+2020_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,6004
+2020_T2,microdato,asalariados,PP07H,2,IMPUTA,0,2576,1733575
+2020_T2,microdato,asalariados,PP07H,1,IMPUTA,0,7002,5591333
+2020_T2,microdato,asalariados,PP07H,2,IMPUTA,1,14,17042
+2020_T2,microdato,asalariados,PP07H,1,IMPUTA,1,11,2904
+2020_T2,capa2,todos,condicion_actividad,Inactivo,"","",17612,13232054
+2020_T2,capa2,todos,condicion_actividad,Menor,"","",5089,4332739
+2020_T2,capa2,todos,condicion_actividad,Ocupado,"","",12803,9546080
+2020_T2,capa2,todos,condicion_actividad,Desocupado,"","",1563,1436591
+2020_T2,capa2,todos,condicion_actividad,No respuesta,"","",65,57313
+2020_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,2590,1750617
+2020_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,7013,5594237
+2020_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,2726,1894599
+2020_T2,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,401,243605
+2020_T2,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,73,63022
+2020_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,2590,1750617
+2020_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,7013,5594237
+2020_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,2726,1894599
+2020_T2,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,401,243605
+2020_T2,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,73,63022
+2020_T3,microdato,todos,ESTADO,1,"","",16066,10657849
+2020_T3,microdato,todos,ESTADO,3,"","",18376,11982043
+2020_T3,microdato,todos,ESTADO,4,"","",5634,4393698
+2020_T3,microdato,todos,ESTADO,2,"","",1560,1414634
+2020_T3,microdato,todos,ESTADO,0,"","",49,58264
+2020_T3,microdato,ocupados,CAT_OCUP,3,PP07H,1,7901,5428476
+2020_T3,microdato,ocupados,CAT_OCUP,1,PP07H,0,566,316793
+2020_T3,microdato,ocupados,CAT_OCUP,2,PP07H,0,3952,2660439
+2020_T3,microdato,ocupados,CAT_OCUP,3,PP07H,2,3525,2187006
+2020_T3,microdato,ocupados,CAT_OCUP,4,PP07H,0,122,65135
+2020_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,0,11404,7581357
+2020_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,0,565,313496
+2020_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,0,3943,2643905
+2020_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,0,122,65135
+2020_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,9,16534
+2020_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,22,34125
+2020_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,3297
+2020_T3,microdato,asalariados,PP07H,1,IMPUTA,0,7893,5418793
+2020_T3,microdato,asalariados,PP07H,2,IMPUTA,0,3511,2162564
+2020_T3,microdato,asalariados,PP07H,1,IMPUTA,1,8,9683
+2020_T3,microdato,asalariados,PP07H,2,IMPUTA,1,14,24442
+2020_T3,capa2,todos,condicion_actividad,Ocupado,"","",16066,10657849
+2020_T3,capa2,todos,condicion_actividad,Inactivo,"","",18376,11982043
+2020_T3,capa2,todos,condicion_actividad,Menor,"","",5634,4393698
+2020_T3,capa2,todos,condicion_actividad,Desocupado,"","",1560,1414634
+2020_T3,capa2,todos,condicion_actividad,No respuesta,"","",49,58264
+2020_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,7901,5428476
+2020_T3,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,566,316793
+2020_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,3952,2660439
+2020_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,3525,2187006
+2020_T3,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,122,65135
+2020_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,7901,5428476
+2020_T3,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,566,316793
+2020_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,3952,2660439
+2020_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,3525,2187006
+2020_T3,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,122,65135
+2020_T4,microdato,todos,ESTADO,1,"","",17629,11523649
+2020_T4,microdato,todos,ESTADO,3,"","",18683,11604134
+2020_T4,microdato,todos,ESTADO,2,"","",1548,1418154
+2020_T4,microdato,todos,ESTADO,4,"","",5854,4153852
+2020_T4,microdato,todos,ESTADO,0,"","",53,39875
+2020_T4,microdato,ocupados,CAT_OCUP,3,PP07H,1,8372,5470578
+2020_T4,microdato,ocupados,CAT_OCUP,3,PP07H,2,4232,2653112
+2020_T4,microdato,ocupados,CAT_OCUP,2,PP07H,0,4314,3038580
+2020_T4,microdato,ocupados,CAT_OCUP,4,PP07H,0,124,64869
+2020_T4,microdato,ocupados,CAT_OCUP,1,PP07H,0,586,296084
+2020_T4,microdato,ocupados,CAT_OCUP,2,PP07H,2,1,426
+2020_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),12582,8096709
+2020_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4304,2977063
+2020_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),124,64869
+2020_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),584,285549
+2020_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,22,26981
+2020_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,11,61943
+2020_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,2,10535
+2020_T4,microdato,asalariados,PP07H,1,IMPUTA,(vacia),8362,5455898
+2020_T4,microdato,asalariados,PP07H,2,IMPUTA,(vacia),4220,2640811
+2020_T4,microdato,asalariados,PP07H,2,IMPUTA,1,12,12301
+2020_T4,microdato,asalariados,PP07H,1,IMPUTA,1,10,14680
+2020_T4,capa2,todos,condicion_actividad,Ocupado,"","",17629,11523649
+2020_T4,capa2,todos,condicion_actividad,Inactivo,"","",18683,11604134
+2020_T4,capa2,todos,condicion_actividad,Desocupado,"","",1548,1418154
+2020_T4,capa2,todos,condicion_actividad,Menor,"","",5854,4153852
+2020_T4,capa2,todos,condicion_actividad,No respuesta,"","",53,39875
+2020_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,8372,5470578
+2020_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,4232,2653112
+2020_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4314,3038580
+2020_T4,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,124,64869
+2020_T4,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,586,296084
+2020_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No,1,426
+2020_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,8372,5470578
+2020_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,4232,2653112
+2020_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4314,3038580
+2020_T4,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,124,64869
+2020_T4,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,586,296084
+2020_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No formal,1,426
+2021_T1,microdato,todos,ESTADO,1,"","",19014,11981987
+2021_T1,microdato,todos,ESTADO,3,"","",19684,11381653
+2021_T1,microdato,todos,ESTADO,2,"","",1766,1355149
+2021_T1,microdato,todos,ESTADO,4,"","",6155,3986199
+2021_T1,microdato,todos,ESTADO,0,"","",74,102150
+2021_T1,microdato,ocupados,CAT_OCUP,3,PP07H,1,8999,5811643
+2021_T1,microdato,ocupados,CAT_OCUP,3,PP07H,2,4691,2787585
+2021_T1,microdato,ocupados,CAT_OCUP,2,PP07H,0,4492,2926740
+2021_T1,microdato,ocupados,CAT_OCUP,1,PP07H,0,697,368377
+2021_T1,microdato,ocupados,CAT_OCUP,4,PP07H,0,135,87642
+2021_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),13668,8559599
+2021_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4481,2884055
+2021_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),696,363073
+2021_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),135,87642
+2021_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,22,39629
+2021_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,11,42685
+2021_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,5304
+2021_T1,microdato,asalariados,PP07H,1,IMPUTA,(vacia),8990,5795036
+2021_T1,microdato,asalariados,PP07H,2,IMPUTA,(vacia),4678,2764563
+2021_T1,microdato,asalariados,PP07H,2,IMPUTA,1,13,23022
+2021_T1,microdato,asalariados,PP07H,1,IMPUTA,1,9,16607
+2021_T1,capa2,todos,condicion_actividad,Ocupado,"","",19014,11981987
+2021_T1,capa2,todos,condicion_actividad,Inactivo,"","",19684,11381653
+2021_T1,capa2,todos,condicion_actividad,Desocupado,"","",1766,1355149
+2021_T1,capa2,todos,condicion_actividad,Menor,"","",6155,3986199
+2021_T1,capa2,todos,condicion_actividad,No respuesta,"","",74,102150
+2021_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,8999,5811643
+2021_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,4691,2787585
+2021_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4492,2926740
+2021_T1,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,697,368377
+2021_T1,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,135,87642
+2021_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,8999,5811643
+2021_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,4691,2787585
+2021_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4492,2926740
+2021_T1,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,697,368377
+2021_T1,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,135,87642
+2021_T2,microdato,todos,ESTADO,1,"","",19408,11981480
+2021_T2,microdato,todos,ESTADO,2,"","",1737,1272502
+2021_T2,microdato,todos,ESTADO,3,"","",19765,11382942
+2021_T2,microdato,todos,ESTADO,4,"","",6086,4096321
+2021_T2,microdato,todos,ESTADO,0,"","",89,139194
+2021_T2,microdato,ocupados,CAT_OCUP,2,PP07H,0,4539,2782974
+2021_T2,microdato,ocupados,CAT_OCUP,4,PP07H,0,133,55132
+2021_T2,microdato,ocupados,CAT_OCUP,3,PP07H,1,9275,5958520
+2021_T2,microdato,ocupados,CAT_OCUP,3,PP07H,2,4717,2745511
+2021_T2,microdato,ocupados,CAT_OCUP,1,PP07H,0,742,438290
+2021_T2,microdato,ocupados,CAT_OCUP,2,PP07H,2,2,1053
+2021_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4534,2765625
+2021_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),133,55132
+2021_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),13964,8641268
+2021_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),742,438290
+2021_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,28,62763
+2021_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,7,18402
+2021_T2,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9268,5945265
+2021_T2,microdato,asalariados,PP07H,2,IMPUTA,(vacia),4696,2696003
+2021_T2,microdato,asalariados,PP07H,1,IMPUTA,1,7,13255
+2021_T2,microdato,asalariados,PP07H,2,IMPUTA,1,21,49508
+2021_T2,capa2,todos,condicion_actividad,Ocupado,"","",19408,11981480
+2021_T2,capa2,todos,condicion_actividad,Desocupado,"","",1737,1272502
+2021_T2,capa2,todos,condicion_actividad,Inactivo,"","",19765,11382942
+2021_T2,capa2,todos,condicion_actividad,Menor,"","",6086,4096321
+2021_T2,capa2,todos,condicion_actividad,No respuesta,"","",89,139194
+2021_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4539,2782974
+2021_T2,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,133,55132
+2021_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,9275,5958520
+2021_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,4717,2745511
+2021_T2,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,742,438290
+2021_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No,2,1053
+2021_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4539,2782974
+2021_T2,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,133,55132
+2021_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,9275,5958520
+2021_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,4717,2745511
+2021_T2,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,742,438290
+2021_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No formal,2,1053
+2021_T3,microdato,todos,ESTADO,1,"","",20624,12403538
+2021_T3,microdato,todos,ESTADO,3,"","",20264,11108778
+2021_T3,microdato,todos,ESTADO,4,"","",6242,4157818
+2021_T3,microdato,todos,ESTADO,2,"","",1474,1113269
+2021_T3,microdato,todos,ESTADO,0,"","",64,156158
+2021_T3,microdato,ocupados,CAT_OCUP,3,PP07H,2,5187,2954512
+2021_T3,microdato,ocupados,CAT_OCUP,2,PP07H,0,4866,2890779
+2021_T3,microdato,ocupados,CAT_OCUP,1,PP07H,0,799,493547
+2021_T3,microdato,ocupados,CAT_OCUP,3,PP07H,1,9644,5981730
+2021_T3,microdato,ocupados,CAT_OCUP,4,PP07H,0,128,82970
+2021_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),14786,8828972
+2021_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4846,2849424
+2021_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),797,485006
+2021_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,45,107270
+2021_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),126,77531
+2021_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,2,5439
+2021_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,20,41355
+2021_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,2,8541
+2021_T3,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5166,2895051
+2021_T3,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9620,5933921
+2021_T3,microdato,asalariados,PP07H,1,IMPUTA,1,24,47809
+2021_T3,microdato,asalariados,PP07H,2,IMPUTA,1,21,59461
+2021_T3,capa2,todos,condicion_actividad,Ocupado,"","",20624,12403538
+2021_T3,capa2,todos,condicion_actividad,Inactivo,"","",20264,11108778
+2021_T3,capa2,todos,condicion_actividad,Menor,"","",6242,4157818
+2021_T3,capa2,todos,condicion_actividad,Desocupado,"","",1474,1113269
+2021_T3,capa2,todos,condicion_actividad,No respuesta,"","",64,156158
+2021_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5187,2954512
+2021_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4866,2890779
+2021_T3,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,799,493547
+2021_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,9644,5981730
+2021_T3,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,128,82970
+2021_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5187,2954512
+2021_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4866,2890779
+2021_T3,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,799,493547
+2021_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,9644,5981730
+2021_T3,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,128,82970
+2021_T4,microdato,todos,ESTADO,3,"","",20847,11079748
+2021_T4,microdato,todos,ESTADO,1,"","",21424,12643582
+2021_T4,microdato,todos,ESTADO,4,"","",6441,4248676
+2021_T4,microdato,todos,ESTADO,2,"","",1372,946839
+2021_T4,microdato,todos,ESTADO,0,"","",70,87523
+2021_T4,microdato,ocupados,CAT_OCUP,3,PP07H,1,10014,6156577
+2021_T4,microdato,ocupados,CAT_OCUP,2,PP07H,0,4936,2909594
+2021_T4,microdato,ocupados,CAT_OCUP,3,PP07H,2,5525,3074257
+2021_T4,microdato,ocupados,CAT_OCUP,1,PP07H,0,833,447867
+2021_T4,microdato,ocupados,CAT_OCUP,4,PP07H,0,116,55287
+2021_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),15490,9152458
+2021_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4916,2880798
+2021_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),833,447867
+2021_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),116,55287
+2021_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,20,28796
+2021_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,49,78376
+2021_T4,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9992,6115552
+2021_T4,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5498,3036906
+2021_T4,microdato,asalariados,PP07H,1,IMPUTA,1,22,41025
+2021_T4,microdato,asalariados,PP07H,2,IMPUTA,1,27,37351
+2021_T4,capa2,todos,condicion_actividad,Inactivo,"","",20847,11079748
+2021_T4,capa2,todos,condicion_actividad,Ocupado,"","",21424,12643582
+2021_T4,capa2,todos,condicion_actividad,Menor,"","",6441,4248676
+2021_T4,capa2,todos,condicion_actividad,Desocupado,"","",1372,946839
+2021_T4,capa2,todos,condicion_actividad,No respuesta,"","",70,87523
+2021_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,10014,6156577
+2021_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4936,2909594
+2021_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5525,3074257
+2021_T4,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,833,447867
+2021_T4,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,116,55287
+2021_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,10014,6156577
+2021_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4936,2909594
+2021_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5525,3074257
+2021_T4,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,833,447867
+2021_T4,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,116,55287
+2022_T1,microdato,todos,ESTADO,1,"","",21221,12583977
+2022_T1,microdato,todos,ESTADO,3,"","",20615,11269210
+2022_T1,microdato,todos,ESTADO,2,"","",1367,942704
+2022_T1,microdato,todos,ESTADO,4,"","",6435,4195345
+2022_T1,microdato,todos,ESTADO,0,"","",68,81979
+2022_T1,microdato,ocupados,CAT_OCUP,3,PP07H,1,9924,5925088
+2022_T1,microdato,ocupados,CAT_OCUP,3,PP07H,2,5691,3320034
+2022_T1,microdato,ocupados,CAT_OCUP,2,PP07H,0,4766,2903606
+2022_T1,microdato,ocupados,CAT_OCUP,1,PP07H,0,730,378464
+2022_T1,microdato,ocupados,CAT_OCUP,4,PP07H,0,110,56785
+2022_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),15571,9167977
+2022_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4753,2883132
+2022_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),730,378464
+2022_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),110,56785
+2022_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,44,77145
+2022_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,13,20474
+2022_T1,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9908,5907655
+2022_T1,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5663,3260322
+2022_T1,microdato,asalariados,PP07H,1,IMPUTA,1,16,17433
+2022_T1,microdato,asalariados,PP07H,2,IMPUTA,1,28,59712
+2022_T1,capa2,todos,condicion_actividad,Ocupado,"","",21221,12583977
+2022_T1,capa2,todos,condicion_actividad,Inactivo,"","",20615,11269210
+2022_T1,capa2,todos,condicion_actividad,Desocupado,"","",1367,942704
+2022_T1,capa2,todos,condicion_actividad,Menor,"","",6435,4195345
+2022_T1,capa2,todos,condicion_actividad,No respuesta,"","",68,81979
+2022_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,9924,5925088
+2022_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5691,3320034
+2022_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4766,2903606
+2022_T1,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,730,378464
+2022_T1,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,110,56785
+2022_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,9924,5925088
+2022_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5691,3320034
+2022_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4766,2903606
+2022_T1,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,730,378464
+2022_T1,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,110,56785
+2022_T2,microdato,todos,ESTADO,1,"","",22219,12993265
+2022_T2,microdato,todos,ESTADO,2,"","",1335,956699
+2022_T2,microdato,todos,ESTADO,3,"","",20498,11037184
+2022_T2,microdato,todos,ESTADO,4,"","",6490,4082678
+2022_T2,microdato,todos,ESTADO,0,"","",72,67386
+2022_T2,microdato,ocupados,CAT_OCUP,3,PP07H,1,10274,5942228
+2022_T2,microdato,ocupados,CAT_OCUP,3,PP07H,2,6093,3613925
+2022_T2,microdato,ocupados,CAT_OCUP,2,PP07H,0,4864,2898980
+2022_T2,microdato,ocupados,CAT_OCUP,1,PP07H,0,868,466741
+2022_T2,microdato,ocupados,CAT_OCUP,4,PP07H,0,120,71391
+2022_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),16319,9494155
+2022_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4849,2880991
+2022_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),864,464366
+2022_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),119,69703
+2022_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,15,17989
+2022_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,48,61998
+2022_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,4,2375
+2022_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,1,1688
+2022_T2,microdato,asalariados,PP07H,1,IMPUTA,(vacia),10252,5914477
+2022_T2,microdato,asalariados,PP07H,2,IMPUTA,(vacia),6067,3579678
+2022_T2,microdato,asalariados,PP07H,1,IMPUTA,1,22,27751
+2022_T2,microdato,asalariados,PP07H,2,IMPUTA,1,26,34247
+2022_T2,capa2,todos,condicion_actividad,Ocupado,"","",22219,12993265
+2022_T2,capa2,todos,condicion_actividad,Desocupado,"","",1335,956699
+2022_T2,capa2,todos,condicion_actividad,Inactivo,"","",20498,11037184
+2022_T2,capa2,todos,condicion_actividad,Menor,"","",6490,4082678
+2022_T2,capa2,todos,condicion_actividad,No respuesta,"","",72,67386
+2022_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,10274,5942228
+2022_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,6093,3613925
+2022_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4864,2898980
+2022_T2,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,868,466741
+2022_T2,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,120,71391
+2022_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,10274,5942228
+2022_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,6093,3613925
+2022_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4864,2898980
+2022_T2,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,868,466741
+2022_T2,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,120,71391
+2022_T3,microdato,todos,ESTADO,1,"","",21364,12922101
+2022_T3,microdato,todos,ESTADO,3,"","",20239,11118914
+2022_T3,microdato,todos,ESTADO,4,"","",6229,4123854
+2022_T3,microdato,todos,ESTADO,2,"","",1340,988980
+2022_T3,microdato,todos,ESTADO,0,"","",60,49961
+2022_T3,microdato,ocupados,CAT_OCUP,2,PP07H,0,4709,3039471
+2022_T3,microdato,ocupados,CAT_OCUP,3,PP07H,2,5819,3499074
+2022_T3,microdato,ocupados,CAT_OCUP,3,PP07H,1,10016,5863134
+2022_T3,microdato,ocupados,CAT_OCUP,4,PP07H,0,93,66951
+2022_T3,microdato,ocupados,CAT_OCUP,1,PP07H,0,727,453471
+2022_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4692,3011368
+2022_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),15790,9301843
+2022_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,45,60365
+2022_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),90,60476
+2022_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),727,453471
+2022_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,17,28103
+2022_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,3,6475
+2022_T3,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5788,3454578
+2022_T3,microdato,asalariados,PP07H,1,IMPUTA,(vacia),10002,5847265
+2022_T3,microdato,asalariados,PP07H,1,IMPUTA,1,14,15869
+2022_T3,microdato,asalariados,PP07H,2,IMPUTA,1,31,44496
+2022_T3,capa2,todos,condicion_actividad,Ocupado,"","",21364,12922101
+2022_T3,capa2,todos,condicion_actividad,Inactivo,"","",20239,11118914
+2022_T3,capa2,todos,condicion_actividad,Menor,"","",6229,4123854
+2022_T3,capa2,todos,condicion_actividad,Desocupado,"","",1340,988980
+2022_T3,capa2,todos,condicion_actividad,No respuesta,"","",60,49961
+2022_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4709,3039471
+2022_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5819,3499074
+2022_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,10016,5863134
+2022_T3,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,93,66951
+2022_T3,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,727,453471
+2022_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4709,3039471
+2022_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5819,3499074
+2022_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,10016,5863134
+2022_T3,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,93,66951
+2022_T3,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,727,453471
+2022_T4,microdato,todos,ESTADO,1,"","",21202,13061102
+2022_T4,microdato,todos,ESTADO,3,"","",19871,11085484
+2022_T4,microdato,todos,ESTADO,4,"","",6188,4163565
+2022_T4,microdato,todos,ESTADO,2,"","",1203,875468
+2022_T4,microdato,todos,ESTADO,0,"","",81,83702
+2022_T4,microdato,ocupados,CAT_OCUP,3,PP07H,2,5768,3411048
+2022_T4,microdato,ocupados,CAT_OCUP,3,PP07H,1,10049,6198960
+2022_T4,microdato,ocupados,CAT_OCUP,2,PP07H,0,4521,2924161
+2022_T4,microdato,ocupados,CAT_OCUP,1,PP07H,0,756,468916
+2022_T4,microdato,ocupados,CAT_OCUP,4,PP07H,0,108,58017
+2022_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),15780,9555653
+2022_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4501,2893043
+2022_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),756,468916
+2022_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,37,54355
+2022_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),107,56475
+2022_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,20,31118
+2022_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,1,1542
+2022_T4,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5744,3374890
+2022_T4,microdato,asalariados,PP07H,1,IMPUTA,(vacia),10036,6180763
+2022_T4,microdato,asalariados,PP07H,1,IMPUTA,1,13,18197
+2022_T4,microdato,asalariados,PP07H,2,IMPUTA,1,24,36158
+2022_T4,capa2,todos,condicion_actividad,Ocupado,"","",21202,13061102
+2022_T4,capa2,todos,condicion_actividad,Inactivo,"","",19871,11085484
+2022_T4,capa2,todos,condicion_actividad,Menor,"","",6188,4163565
+2022_T4,capa2,todos,condicion_actividad,Desocupado,"","",1203,875468
+2022_T4,capa2,todos,condicion_actividad,No respuesta,"","",81,83702
+2022_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5768,3411048
+2022_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,10049,6198960
+2022_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4521,2924161
+2022_T4,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,756,468916
+2022_T4,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,108,58017
+2022_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5768,3411048
+2022_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,10049,6198960
+2022_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4521,2924161
+2022_T4,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,756,468916
+2022_T4,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,108,58017
+2023_T1,microdato,todos,ESTADO,4,"","",6316,4227834
+2023_T1,microdato,todos,ESTADO,3,"","",19426,10882639
+2023_T1,microdato,todos,ESTADO,1,"","",21518,13191361
+2023_T1,microdato,todos,ESTADO,2,"","",1322,973787
+2023_T1,microdato,todos,ESTADO,0,"","",56,59534
+2023_T1,microdato,ocupados,CAT_OCUP,3,PP07H,1,10123,6198754
+2023_T1,microdato,ocupados,CAT_OCUP,3,PP07H,2,5942,3596377
+2023_T1,microdato,ocupados,CAT_OCUP,2,PP07H,0,4557,2899596
+2023_T1,microdato,ocupados,CAT_OCUP,1,PP07H,0,799,451210
+2023_T1,microdato,ocupados,CAT_OCUP,4,PP07H,0,97,45424
+2023_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),16016,9724816
+2023_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4528,2841924
+2023_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),793,444115
+2023_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,29,57672
+2023_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,6,7095
+2023_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),95,42344
+2023_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,49,70315
+2023_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,2,3080
+2023_T1,microdato,asalariados,PP07H,1,IMPUTA,(vacia),10104,6169732
+2023_T1,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5912,3555084
+2023_T1,microdato,asalariados,PP07H,1,IMPUTA,1,19,29022
+2023_T1,microdato,asalariados,PP07H,2,IMPUTA,1,30,41293
+2023_T1,capa2,todos,condicion_actividad,Menor,"","",6316,4227834
+2023_T1,capa2,todos,condicion_actividad,Inactivo,"","",19426,10882639
+2023_T1,capa2,todos,condicion_actividad,Ocupado,"","",21518,13191361
+2023_T1,capa2,todos,condicion_actividad,Desocupado,"","",1322,973787
+2023_T1,capa2,todos,condicion_actividad,No respuesta,"","",56,59534
+2023_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,10123,6198754
+2023_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5942,3596377
+2023_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4557,2899596
+2023_T1,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,799,451210
+2023_T1,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,97,45424
+2023_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,10123,6198754
+2023_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5942,3596377
+2023_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4557,2899596
+2023_T1,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,799,451210
+2023_T1,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,97,45424
+2023_T2,microdato,todos,ESTADO,1,"","",21797,13107639
+2023_T2,microdato,todos,ESTADO,4,"","",6285,4081051
+2023_T2,microdato,todos,ESTADO,3,"","",19620,11257420
+2023_T2,microdato,todos,ESTADO,2,"","",1279,872119
+2023_T2,microdato,todos,ESTADO,0,"","",91,80624
+2023_T2,microdato,ocupados,CAT_OCUP,3,PP07H,1,10296,6144690
+2023_T2,microdato,ocupados,CAT_OCUP,2,PP07H,0,4601,2924755
+2023_T2,microdato,ocupados,CAT_OCUP,3,PP07H,2,6058,3579879
+2023_T2,microdato,ocupados,CAT_OCUP,1,PP07H,0,752,415511
+2023_T2,microdato,ocupados,CAT_OCUP,4,PP07H,0,90,42804
+2023_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),16289,9631781
+2023_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4572,2878727
+2023_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),751,413947
+2023_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,65,92788
+2023_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),90,42804
+2023_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,29,46028
+2023_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,1564
+2023_T2,microdato,asalariados,PP07H,1,IMPUTA,(vacia),10263,6094469
+2023_T2,microdato,asalariados,PP07H,2,IMPUTA,(vacia),6026,3537312
+2023_T2,microdato,asalariados,PP07H,2,IMPUTA,1,32,42567
+2023_T2,microdato,asalariados,PP07H,1,IMPUTA,1,33,50221
+2023_T2,capa2,todos,condicion_actividad,Ocupado,"","",21797,13107639
+2023_T2,capa2,todos,condicion_actividad,Menor,"","",6285,4081051
+2023_T2,capa2,todos,condicion_actividad,Inactivo,"","",19620,11257420
+2023_T2,capa2,todos,condicion_actividad,Desocupado,"","",1279,872119
+2023_T2,capa2,todos,condicion_actividad,No respuesta,"","",91,80624
+2023_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,10296,6144690
+2023_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4601,2924755
+2023_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,6058,3579879
+2023_T2,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,752,415511
+2023_T2,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,90,42804
+2023_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,10296,6144690
+2023_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4601,2924755
+2023_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,6058,3579879
+2023_T2,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,752,415511
+2023_T2,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,90,42804
+2023_T3,microdato,todos,ESTADO,3,"","",19413,11109363
+2023_T3,microdato,todos,ESTADO,1,"","",21624,13396202
+2023_T3,microdato,todos,ESTADO,4,"","",6056,4076061
+2023_T3,microdato,todos,ESTADO,2,"","",1169,813661
+2023_T3,microdato,todos,ESTADO,0,"","",73,68532
+2023_T3,microdato,ocupados,CAT_OCUP,3,PP07H,2,5919,3588883
+2023_T3,microdato,ocupados,CAT_OCUP,2,PP07H,0,4473,2888082
+2023_T3,microdato,ocupados,CAT_OCUP,3,PP07H,1,10394,6435434
+2023_T3,microdato,ocupados,CAT_OCUP,1,PP07H,0,756,431746
+2023_T3,microdato,ocupados,CAT_OCUP,4,PP07H,0,82,52057
+2023_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),16259,9945104
+2023_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4451,2849017
+2023_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,54,79213
+2023_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),756,431746
+2023_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),82,52057
+2023_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,22,39065
+2023_T3,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5890,3548268
+2023_T3,microdato,asalariados,PP07H,1,IMPUTA,(vacia),10369,6396836
+2023_T3,microdato,asalariados,PP07H,1,IMPUTA,1,25,38598
+2023_T3,microdato,asalariados,PP07H,2,IMPUTA,1,29,40615
+2023_T3,capa2,todos,condicion_actividad,Inactivo,"","",19413,11109363
+2023_T3,capa2,todos,condicion_actividad,Ocupado,"","",21624,13396202
+2023_T3,capa2,todos,condicion_actividad,Menor,"","",6056,4076061
+2023_T3,capa2,todos,condicion_actividad,Desocupado,"","",1169,813661
+2023_T3,capa2,todos,condicion_actividad,No respuesta,"","",73,68532
+2023_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5919,3588883
+2023_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4473,2888082
+2023_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,10394,6435434
+2023_T3,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,756,431746
+2023_T3,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,82,52057
+2023_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5919,3588883
+2023_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4473,2888082
+2023_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,10394,6435434
+2023_T3,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,756,431746
+2023_T3,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,82,52057
+2023_T4,microdato,todos,ESTADO,1,"","",21312,13517937
+2023_T4,microdato,todos,ESTADO,3,"","",19078,11014283
+2023_T4,microdato,todos,ESTADO,4,"","",5818,4101539
+2023_T4,microdato,todos,ESTADO,2,"","",1055,822050
+2023_T4,microdato,todos,ESTADO,0,"","",74,72801
+2023_T4,microdato,ocupados,CAT_OCUP,3,PP07H,1,10020,6403840
+2023_T4,microdato,ocupados,CAT_OCUP,3,PP07H,2,5840,3559804
+2023_T4,microdato,ocupados,CAT_OCUP,4,PP07H,0,78,42817
+2023_T4,microdato,ocupados,CAT_OCUP,2,PP07H,0,4599,3049806
+2023_T4,microdato,ocupados,CAT_OCUP,1,PP07H,0,775,461670
+2023_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),15805,9880389
+2023_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),78,42817
+2023_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4580,3024196
+2023_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),774,461529
+2023_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,19,25610
+2023_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,55,83255
+2023_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,141
+2023_T4,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9990,6359868
+2023_T4,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5815,3520521
+2023_T4,microdato,asalariados,PP07H,2,IMPUTA,1,25,39283
+2023_T4,microdato,asalariados,PP07H,1,IMPUTA,1,30,43972
+2023_T4,microdato,ocupados,CAT_OCUP,3,EMPLEO,1,10020,6403840
+2023_T4,microdato,ocupados,CAT_OCUP,3,EMPLEO,2,5840,3559804
+2023_T4,microdato,ocupados,CAT_OCUP,4,EMPLEO,2,78,42817
+2023_T4,microdato,ocupados,CAT_OCUP,2,EMPLEO,1,1575,1121086
+2023_T4,microdato,ocupados,CAT_OCUP,2,EMPLEO,2,2980,1900324
+2023_T4,microdato,ocupados,CAT_OCUP,1,EMPLEO,2,216,92051
+2023_T4,microdato,ocupados,CAT_OCUP,1,EMPLEO,1,556,369017
+2023_T4,microdato,ocupados,CAT_OCUP,2,EMPLEO,9,44,28396
+2023_T4,microdato,ocupados,CAT_OCUP,1,EMPLEO,9,3,602
+2023_T4,microdato,asalariados,PP07H,1,EMPLEO,1,10020,6403840
+2023_T4,microdato,asalariados,PP07H,2,EMPLEO,2,5840,3559804
+2023_T4,capa2,todos,condicion_actividad,Ocupado,"","",21312,13517937
+2023_T4,capa2,todos,condicion_actividad,Inactivo,"","",19078,11014283
+2023_T4,capa2,todos,condicion_actividad,Menor,"","",5818,4101539
+2023_T4,capa2,todos,condicion_actividad,Desocupado,"","",1055,822050
+2023_T4,capa2,todos,condicion_actividad,No respuesta,"","",74,72801
+2023_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,10020,6403840
+2023_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5840,3559804
+2023_T4,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,78,42817
+2023_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4599,3049806
+2023_T4,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,775,461670
+2023_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,10020,6403840
+2023_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5840,3559804
+2023_T4,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,78,42817
+2023_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4599,3049806
+2023_T4,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,775,461670
+2023_T4,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Formal oficial,10020,6403840
+2023_T4,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Informal oficial,5840,3559804
+2023_T4,capa2,ocupados,categoria_ocupacional,Familiar,formalidad_empleo,Informal oficial,78,42817
+2023_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Formal oficial,1575,1121086
+2023_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Informal oficial,2980,1900324
+2023_T4,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Informal oficial,216,92051
+2023_T4,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Formal oficial,556,369017
+2023_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Ns/Nr,44,28396
+2023_T4,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Ns/Nr,3,602
+2023_T4,capa2,asalariados,desc_jubilatorio_asalariado,Si,formalidad_empleo,Formal oficial,10020,6403840
+2023_T4,capa2,asalariados,desc_jubilatorio_asalariado,No,formalidad_empleo,Informal oficial,5840,3559804
+2024_T1,microdato,todos,ESTADO,3,"","",18724,11196701
+2024_T1,microdato,todos,ESTADO,1,"","",20325,13113928
+2024_T1,microdato,todos,ESTADO,2,"","",1362,1088242
+2024_T1,microdato,todos,ESTADO,4,"","",5558,4079157
+2024_T1,microdato,todos,ESTADO,0,"","",81,115186
+2024_T1,microdato,ocupados,CAT_OCUP,2,PP07H,0,4367,2869488
+2024_T1,microdato,ocupados,CAT_OCUP,3,PP07H,1,9626,6300672
+2024_T1,microdato,ocupados,CAT_OCUP,1,PP07H,0,678,416722
+2024_T1,microdato,ocupados,CAT_OCUP,4,PP07H,0,77,36119
+2024_T1,microdato,ocupados,CAT_OCUP,3,PP07H,2,5577,3490927
+2024_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4353,2844642
+2024_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),15158,9702211
+2024_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),677,415135
+2024_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),76,35206
+2024_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,45,89388
+2024_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,14,24846
+2024_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,1,913
+2024_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,1587
+2024_T1,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9607,6261147
+2024_T1,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5551,3441064
+2024_T1,microdato,asalariados,PP07H,2,IMPUTA,1,26,49863
+2024_T1,microdato,asalariados,PP07H,1,IMPUTA,1,19,39525
+2024_T1,microdato,ocupados,CAT_OCUP,2,EMPLEO,2,2798,1722282
+2024_T1,microdato,ocupados,CAT_OCUP,3,EMPLEO,1,9626,6300672
+2024_T1,microdato,ocupados,CAT_OCUP,2,EMPLEO,1,1540,1131322
+2024_T1,microdato,ocupados,CAT_OCUP,1,EMPLEO,1,475,311036
+2024_T1,microdato,ocupados,CAT_OCUP,4,EMPLEO,2,77,36119
+2024_T1,microdato,ocupados,CAT_OCUP,3,EMPLEO,2,5577,3490927
+2024_T1,microdato,ocupados,CAT_OCUP,1,EMPLEO,2,200,101875
+2024_T1,microdato,ocupados,CAT_OCUP,2,EMPLEO,9,29,15884
+2024_T1,microdato,ocupados,CAT_OCUP,1,EMPLEO,9,3,3811
+2024_T1,microdato,asalariados,PP07H,1,EMPLEO,1,9626,6300672
+2024_T1,microdato,asalariados,PP07H,2,EMPLEO,2,5577,3490927
+2024_T1,capa2,todos,condicion_actividad,Inactivo,"","",18724,11196701
+2024_T1,capa2,todos,condicion_actividad,Ocupado,"","",20325,13113928
+2024_T1,capa2,todos,condicion_actividad,Desocupado,"","",1362,1088242
+2024_T1,capa2,todos,condicion_actividad,Menor,"","",5558,4079157
+2024_T1,capa2,todos,condicion_actividad,No respuesta,"","",81,115186
+2024_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4367,2869488
+2024_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,9626,6300672
+2024_T1,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,678,416722
+2024_T1,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,77,36119
+2024_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5577,3490927
+2024_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4367,2869488
+2024_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,9626,6300672
+2024_T1,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,678,416722
+2024_T1,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,77,36119
+2024_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5577,3490927
+2024_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Informal oficial,2798,1722282
+2024_T1,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Formal oficial,9626,6300672
+2024_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Formal oficial,1540,1131322
+2024_T1,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Formal oficial,475,311036
+2024_T1,capa2,ocupados,categoria_ocupacional,Familiar,formalidad_empleo,Informal oficial,77,36119
+2024_T1,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Informal oficial,5577,3490927
+2024_T1,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Informal oficial,200,101875
+2024_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Ns/Nr,29,15884
+2024_T1,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Ns/Nr,3,3811
+2024_T1,capa2,asalariados,desc_jubilatorio_asalariado,Si,formalidad_empleo,Formal oficial,9626,6300672
+2024_T1,capa2,asalariados,desc_jubilatorio_asalariado,No,formalidad_empleo,Informal oficial,5577,3490927
+2024_T2,microdato,todos,ESTADO,3,"","",19212,11148095
+2024_T2,microdato,todos,ESTADO,4,"","",5672,4067513
+2024_T2,microdato,todos,ESTADO,2,"","",1477,1088226
+2024_T2,microdato,todos,ESTADO,0,"","",55,54607
+2024_T2,microdato,todos,ESTADO,1,"","",20735,13297901
+2024_T2,microdato,ocupados,CAT_OCUP,3,PP07H,2,5578,3566723
+2024_T2,microdato,ocupados,CAT_OCUP,3,PP07H,1,9666,6241799
+2024_T2,microdato,ocupados,CAT_OCUP,4,PP07H,0,75,34920
+2024_T2,microdato,ocupados,CAT_OCUP,2,PP07H,0,4738,3061213
+2024_T2,microdato,ocupados,CAT_OCUP,1,PP07H,0,678,393246
+2024_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),15192,9729126
+2024_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),74,32796
+2024_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4721,3040039
+2024_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),677,391428
+2024_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,52,79396
+2024_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,17,21174
+2024_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,1,2124
+2024_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,1818
+2024_T2,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5545,3513851
+2024_T2,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9647,6215275
+2024_T2,microdato,asalariados,PP07H,2,IMPUTA,1,33,52872
+2024_T2,microdato,asalariados,PP07H,1,IMPUTA,1,19,26524
+2024_T2,microdato,ocupados,CAT_OCUP,3,EMPLEO,2,5578,3566723
+2024_T2,microdato,ocupados,CAT_OCUP,3,EMPLEO,1,9666,6241799
+2024_T2,microdato,ocupados,CAT_OCUP,4,EMPLEO,2,75,34920
+2024_T2,microdato,ocupados,CAT_OCUP,2,EMPLEO,2,3095,1835128
+2024_T2,microdato,ocupados,CAT_OCUP,1,EMPLEO,9,2,1742
+2024_T2,microdato,ocupados,CAT_OCUP,2,EMPLEO,1,1624,1203811
+2024_T2,microdato,ocupados,CAT_OCUP,1,EMPLEO,2,203,90648
+2024_T2,microdato,ocupados,CAT_OCUP,1,EMPLEO,1,473,300856
+2024_T2,microdato,ocupados,CAT_OCUP,2,EMPLEO,9,19,22274
+2024_T2,microdato,asalariados,PP07H,2,EMPLEO,2,5578,3566723
+2024_T2,microdato,asalariados,PP07H,1,EMPLEO,1,9666,6241799
+2024_T2,capa2,todos,condicion_actividad,Inactivo,"","",19212,11148095
+2024_T2,capa2,todos,condicion_actividad,Menor,"","",5672,4067513
+2024_T2,capa2,todos,condicion_actividad,Desocupado,"","",1477,1088226
+2024_T2,capa2,todos,condicion_actividad,No respuesta,"","",55,54607
+2024_T2,capa2,todos,condicion_actividad,Ocupado,"","",20735,13297901
+2024_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5578,3566723
+2024_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,9666,6241799
+2024_T2,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,75,34920
+2024_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4738,3061213
+2024_T2,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,678,393246
+2024_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5578,3566723
+2024_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,9666,6241799
+2024_T2,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,75,34920
+2024_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4738,3061213
+2024_T2,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,678,393246
+2024_T2,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Informal oficial,5578,3566723
+2024_T2,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Formal oficial,9666,6241799
+2024_T2,capa2,ocupados,categoria_ocupacional,Familiar,formalidad_empleo,Informal oficial,75,34920
+2024_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Informal oficial,3095,1835128
+2024_T2,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Ns/Nr,2,1742
+2024_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Formal oficial,1624,1203811
+2024_T2,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Informal oficial,203,90648
+2024_T2,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Formal oficial,473,300856
+2024_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Ns/Nr,19,22274
+2024_T2,capa2,asalariados,desc_jubilatorio_asalariado,No,formalidad_empleo,Informal oficial,5578,3566723
+2024_T2,capa2,asalariados,desc_jubilatorio_asalariado,Si,formalidad_empleo,Formal oficial,9666,6241799
+2024_T3,microdato,todos,ESTADO,4,"","",5601,4053207
+2024_T3,microdato,todos,ESTADO,3,"","",19519,11246323
+2024_T3,microdato,todos,ESTADO,2,"","",1358,994334
+2024_T3,microdato,todos,ESTADO,0,"","",55,58241
+2024_T3,microdato,todos,ESTADO,1,"","",21031,13368040
+2024_T3,microdato,ocupados,CAT_OCUP,3,PP07H,2,5632,3583003
+2024_T3,microdato,ocupados,CAT_OCUP,2,PP07H,0,4918,3114097
+2024_T3,microdato,ocupados,CAT_OCUP,3,PP07H,1,9673,6183595
+2024_T3,microdato,ocupados,CAT_OCUP,4,PP07H,0,91,46663
+2024_T3,microdato,ocupados,CAT_OCUP,1,PP07H,0,717,440682
+2024_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),15259,9701100
+2024_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4892,3068472
+2024_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,46,65498
+2024_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),90,44900
+2024_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),716,438662
+2024_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,26,45625
+2024_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,1,1763
+2024_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,2020
+2024_T3,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5604,3542616
+2024_T3,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9655,6158484
+2024_T3,microdato,asalariados,PP07H,2,IMPUTA,1,28,40387
+2024_T3,microdato,asalariados,PP07H,1,IMPUTA,1,18,25111
+2024_T3,microdato,ocupados,CAT_OCUP,3,EMPLEO,2,5632,3583003
+2024_T3,microdato,ocupados,CAT_OCUP,2,EMPLEO,2,3247,1945418
+2024_T3,microdato,ocupados,CAT_OCUP,2,EMPLEO,1,1658,1154788
+2024_T3,microdato,ocupados,CAT_OCUP,3,EMPLEO,1,9673,6183595
+2024_T3,microdato,ocupados,CAT_OCUP,2,EMPLEO,9,13,13891
+2024_T3,microdato,ocupados,CAT_OCUP,4,EMPLEO,2,91,46663
+2024_T3,microdato,ocupados,CAT_OCUP,1,EMPLEO,1,519,325268
+2024_T3,microdato,ocupados,CAT_OCUP,1,EMPLEO,2,197,115267
+2024_T3,microdato,ocupados,CAT_OCUP,1,EMPLEO,9,1,147
+2024_T3,microdato,asalariados,PP07H,2,EMPLEO,2,5632,3583003
+2024_T3,microdato,asalariados,PP07H,1,EMPLEO,1,9673,6183595
+2024_T3,capa2,todos,condicion_actividad,Menor,"","",5601,4053207
+2024_T3,capa2,todos,condicion_actividad,Inactivo,"","",19519,11246323
+2024_T3,capa2,todos,condicion_actividad,Desocupado,"","",1358,994334
+2024_T3,capa2,todos,condicion_actividad,No respuesta,"","",55,58241
+2024_T3,capa2,todos,condicion_actividad,Ocupado,"","",21031,13368040
+2024_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5632,3583003
+2024_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4918,3114097
+2024_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,9673,6183595
+2024_T3,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,91,46663
+2024_T3,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,717,440682
+2024_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5632,3583003
+2024_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4918,3114097
+2024_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,9673,6183595
+2024_T3,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,91,46663
+2024_T3,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,717,440682
+2024_T3,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Informal oficial,5632,3583003
+2024_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Informal oficial,3247,1945418
+2024_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Formal oficial,1658,1154788
+2024_T3,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Formal oficial,9673,6183595
+2024_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Ns/Nr,13,13891
+2024_T3,capa2,ocupados,categoria_ocupacional,Familiar,formalidad_empleo,Informal oficial,91,46663
+2024_T3,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Formal oficial,519,325268
+2024_T3,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Informal oficial,197,115267
+2024_T3,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Ns/Nr,1,147
+2024_T3,capa2,asalariados,desc_jubilatorio_asalariado,No,formalidad_empleo,Informal oficial,5632,3583003
+2024_T3,capa2,asalariados,desc_jubilatorio_asalariado,Si,formalidad_empleo,Formal oficial,9673,6183595
+2024_T4,microdato,todos,ESTADO,3,"","",19090,11159315
+2024_T4,microdato,todos,ESTADO,1,"","",21132,13596484
+2024_T4,microdato,todos,ESTADO,4,"","",5340,4020192
+2024_T4,microdato,todos,ESTADO,2,"","",1242,936747
+2024_T4,microdato,todos,ESTADO,0,"","",56,70835
+2024_T4,microdato,ocupados,CAT_OCUP,3,PP07H,1,9727,6281601
+2024_T4,microdato,ocupados,CAT_OCUP,3,PP07H,2,5565,3551642
+2024_T4,microdato,ocupados,CAT_OCUP,2,PP07H,0,4989,3235155
+2024_T4,microdato,ocupados,CAT_OCUP,1,PP07H,0,757,482267
+2024_T4,microdato,ocupados,CAT_OCUP,4,PP07H,0,94,45819
+2024_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),15237,9737764
+2024_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4965,3187838
+2024_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),757,482267
+2024_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,24,47317
+2024_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,55,95479
+2024_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),94,45819
+2024_T4,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9703,6245535
+2024_T4,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5534,3492229
+2024_T4,microdato,asalariados,PP07H,1,IMPUTA,1,24,36066
+2024_T4,microdato,asalariados,PP07H,2,IMPUTA,1,31,59413
+2024_T4,microdato,ocupados,CAT_OCUP,3,EMPLEO,1,9727,6281601
+2024_T4,microdato,ocupados,CAT_OCUP,3,EMPLEO,2,5565,3551642
+2024_T4,microdato,ocupados,CAT_OCUP,2,EMPLEO,2,3266,2019316
+2024_T4,microdato,ocupados,CAT_OCUP,2,EMPLEO,1,1708,1196897
+2024_T4,microdato,ocupados,CAT_OCUP,1,EMPLEO,1,572,386848
+2024_T4,microdato,ocupados,CAT_OCUP,1,EMPLEO,2,184,94939
+2024_T4,microdato,ocupados,CAT_OCUP,2,EMPLEO,9,15,18942
+2024_T4,microdato,ocupados,CAT_OCUP,4,EMPLEO,2,94,45819
+2024_T4,microdato,ocupados,CAT_OCUP,1,EMPLEO,9,1,480
+2024_T4,microdato,asalariados,PP07H,1,EMPLEO,1,9727,6281601
+2024_T4,microdato,asalariados,PP07H,2,EMPLEO,2,5565,3551642
+2024_T4,capa2,todos,condicion_actividad,Inactivo,"","",19090,11159315
+2024_T4,capa2,todos,condicion_actividad,Ocupado,"","",21132,13596484
+2024_T4,capa2,todos,condicion_actividad,Menor,"","",5340,4020192
+2024_T4,capa2,todos,condicion_actividad,Desocupado,"","",1242,936747
+2024_T4,capa2,todos,condicion_actividad,No respuesta,"","",56,70835
+2024_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,9727,6281601
+2024_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5565,3551642
+2024_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4989,3235155
+2024_T4,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,757,482267
+2024_T4,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,94,45819
+2024_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,9727,6281601
+2024_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5565,3551642
+2024_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4989,3235155
+2024_T4,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,757,482267
+2024_T4,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,94,45819
+2024_T4,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Formal oficial,9727,6281601
+2024_T4,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Informal oficial,5565,3551642
+2024_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Informal oficial,3266,2019316
+2024_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Formal oficial,1708,1196897
+2024_T4,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Formal oficial,572,386848
+2024_T4,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Informal oficial,184,94939
+2024_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Ns/Nr,15,18942
+2024_T4,capa2,ocupados,categoria_ocupacional,Familiar,formalidad_empleo,Informal oficial,94,45819
+2024_T4,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Ns/Nr,1,480
+2024_T4,capa2,asalariados,desc_jubilatorio_asalariado,Si,formalidad_empleo,Formal oficial,9727,6281601
+2024_T4,capa2,asalariados,desc_jubilatorio_asalariado,No,formalidad_empleo,Informal oficial,5565,3551642
+2025_T1,microdato,todos,ESTADO,1,"","",20076,13258809
+2025_T1,microdato,todos,ESTADO,4,"","",5027,3826340
+2025_T1,microdato,todos,ESTADO,3,"","",18866,11568117
+2025_T1,microdato,todos,ESTADO,2,"","",1381,1135666
+2025_T1,microdato,todos,ESTADO,0,"","",75,58246
+2025_T1,microdato,ocupados,CAT_OCUP,3,PP07H,2,5319,3495931
+2025_T1,microdato,ocupados,CAT_OCUP,2,PP07H,0,4679,3119452
+2025_T1,microdato,ocupados,CAT_OCUP,3,PP07H,1,9308,6137532
+2025_T1,microdato,ocupados,CAT_OCUP,4,PP07H,0,101,54955
+2025_T1,microdato,ocupados,CAT_OCUP,1,PP07H,0,669,450939
+2025_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),14593,9577533
+2025_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4652,3059002
+2025_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),100,53282
+2025_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),668,447961
+2025_T1,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,27,60450
+2025_T1,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,34,55930
+2025_T1,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,1,2978
+2025_T1,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,1,1673
+2025_T1,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5298,3458389
+2025_T1,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9295,6119144
+2025_T1,microdato,asalariados,PP07H,2,IMPUTA,1,21,37542
+2025_T1,microdato,asalariados,PP07H,1,IMPUTA,1,13,18388
+2025_T1,microdato,ocupados,CAT_OCUP,3,EMPLEO,2,5319,3495931
+2025_T1,microdato,ocupados,CAT_OCUP,2,EMPLEO,2,3066,1911565
+2025_T1,microdato,ocupados,CAT_OCUP,3,EMPLEO,1,9308,6137532
+2025_T1,microdato,ocupados,CAT_OCUP,2,EMPLEO,1,1596,1187018
+2025_T1,microdato,ocupados,CAT_OCUP,4,EMPLEO,2,101,54955
+2025_T1,microdato,ocupados,CAT_OCUP,1,EMPLEO,1,498,335470
+2025_T1,microdato,ocupados,CAT_OCUP,1,EMPLEO,2,170,112491
+2025_T1,microdato,ocupados,CAT_OCUP,2,EMPLEO,9,17,20869
+2025_T1,microdato,ocupados,CAT_OCUP,1,EMPLEO,9,1,2978
+2025_T1,microdato,asalariados,PP07H,2,EMPLEO,2,5319,3495931
+2025_T1,microdato,asalariados,PP07H,1,EMPLEO,1,9308,6137532
+2025_T1,capa2,todos,condicion_actividad,Ocupado,"","",20076,13258809
+2025_T1,capa2,todos,condicion_actividad,Menor,"","",5027,3826340
+2025_T1,capa2,todos,condicion_actividad,Inactivo,"","",18866,11568117
+2025_T1,capa2,todos,condicion_actividad,Desocupado,"","",1381,1135666
+2025_T1,capa2,todos,condicion_actividad,No respuesta,"","",75,58246
+2025_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5319,3495931
+2025_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4679,3119452
+2025_T1,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,9308,6137532
+2025_T1,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,101,54955
+2025_T1,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,669,450939
+2025_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5319,3495931
+2025_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4679,3119452
+2025_T1,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,9308,6137532
+2025_T1,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,101,54955
+2025_T1,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,669,450939
+2025_T1,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Informal oficial,5319,3495931
+2025_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Informal oficial,3066,1911565
+2025_T1,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Formal oficial,9308,6137532
+2025_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Formal oficial,1596,1187018
+2025_T1,capa2,ocupados,categoria_ocupacional,Familiar,formalidad_empleo,Informal oficial,101,54955
+2025_T1,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Formal oficial,498,335470
+2025_T1,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Informal oficial,170,112491
+2025_T1,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Ns/Nr,17,20869
+2025_T1,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Ns/Nr,1,2978
+2025_T1,capa2,asalariados,desc_jubilatorio_asalariado,No,formalidad_empleo,Informal oficial,5319,3495931
+2025_T1,capa2,asalariados,desc_jubilatorio_asalariado,Si,formalidad_empleo,Formal oficial,9308,6137532
+2025_T2,microdato,todos,ESTADO,1,"","",20374,13304381
+2025_T2,microdato,todos,ESTADO,2,"","",1387,1090598
+2025_T2,microdato,todos,ESTADO,3,"","",19193,11550701
+2025_T2,microdato,todos,ESTADO,4,"","",5079,3894843
+2025_T2,microdato,todos,ESTADO,0,"","",53,68346
+2025_T2,microdato,ocupados,CAT_OCUP,3,PP07H,1,9269,5996159
+2025_T2,microdato,ocupados,CAT_OCUP,3,PP07H,2,5483,3632807
+2025_T2,microdato,ocupados,CAT_OCUP,2,PP07H,0,4797,3159755
+2025_T2,microdato,ocupados,CAT_OCUP,1,PP07H,0,732,467511
+2025_T2,microdato,ocupados,CAT_OCUP,4,PP07H,0,93,48149
+2025_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),14716,9569176
+2025_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4771,3121075
+2025_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),730,465748
+2025_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),92,46672
+2025_T2,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,36,59790
+2025_T2,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,1,1477
+2025_T2,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,26,38680
+2025_T2,microdato,ocupados,CAT_OCUP,1,IMPUTA,1,2,1763
+2025_T2,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9256,5974994
+2025_T2,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5460,3594182
+2025_T2,microdato,asalariados,PP07H,1,IMPUTA,1,13,21165
+2025_T2,microdato,asalariados,PP07H,2,IMPUTA,1,23,38625
+2025_T2,microdato,ocupados,CAT_OCUP,3,EMPLEO,1,9269,5996159
+2025_T2,microdato,ocupados,CAT_OCUP,3,EMPLEO,2,5483,3632807
+2025_T2,microdato,ocupados,CAT_OCUP,2,EMPLEO,1,1582,1171525
+2025_T2,microdato,ocupados,CAT_OCUP,2,EMPLEO,2,3201,1971284
+2025_T2,microdato,ocupados,CAT_OCUP,1,EMPLEO,1,518,362789
+2025_T2,microdato,ocupados,CAT_OCUP,1,EMPLEO,2,212,101097
+2025_T2,microdato,ocupados,CAT_OCUP,4,EMPLEO,2,93,48149
+2025_T2,microdato,ocupados,CAT_OCUP,2,EMPLEO,9,14,16946
+2025_T2,microdato,ocupados,CAT_OCUP,1,EMPLEO,9,2,3625
+2025_T2,microdato,asalariados,PP07H,1,EMPLEO,1,9269,5996159
+2025_T2,microdato,asalariados,PP07H,2,EMPLEO,2,5483,3632807
+2025_T2,capa2,todos,condicion_actividad,Ocupado,"","",20374,13304381
+2025_T2,capa2,todos,condicion_actividad,Desocupado,"","",1387,1090598
+2025_T2,capa2,todos,condicion_actividad,Inactivo,"","",19193,11550701
+2025_T2,capa2,todos,condicion_actividad,Menor,"","",5079,3894843
+2025_T2,capa2,todos,condicion_actividad,No respuesta,"","",53,68346
+2025_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,9269,5996159
+2025_T2,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5483,3632807
+2025_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4797,3159755
+2025_T2,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,732,467511
+2025_T2,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,93,48149
+2025_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,9269,5996159
+2025_T2,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5483,3632807
+2025_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4797,3159755
+2025_T2,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,732,467511
+2025_T2,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,93,48149
+2025_T2,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Formal oficial,9269,5996159
+2025_T2,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Informal oficial,5483,3632807
+2025_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Formal oficial,1582,1171525
+2025_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Informal oficial,3201,1971284
+2025_T2,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Formal oficial,518,362789
+2025_T2,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Informal oficial,212,101097
+2025_T2,capa2,ocupados,categoria_ocupacional,Familiar,formalidad_empleo,Informal oficial,93,48149
+2025_T2,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Ns/Nr,14,16946
+2025_T2,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Ns/Nr,2,3625
+2025_T2,capa2,asalariados,desc_jubilatorio_asalariado,Si,formalidad_empleo,Formal oficial,9269,5996159
+2025_T2,capa2,asalariados,desc_jubilatorio_asalariado,No,formalidad_empleo,Informal oficial,5483,3632807
+2025_T3,microdato,todos,ESTADO,4,"","",4883,3900863
+2025_T3,microdato,todos,ESTADO,3,"","",18630,11435665
+2025_T3,microdato,todos,ESTADO,1,"","",20066,13606273
+2025_T3,microdato,todos,ESTADO,2,"","",1303,957918
+2025_T3,microdato,todos,ESTADO,0,"","",64,69737
+2025_T3,microdato,ocupados,CAT_OCUP,2,PP07H,0,4872,3338331
+2025_T3,microdato,ocupados,CAT_OCUP,3,PP07H,1,9038,6193522
+2025_T3,microdato,ocupados,CAT_OCUP,1,PP07H,0,694,438506
+2025_T3,microdato,ocupados,CAT_OCUP,3,PP07H,2,5392,3583527
+2025_T3,microdato,ocupados,CAT_OCUP,4,PP07H,0,70,52387
+2025_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4844,3286328
+2025_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),14366,9682220
+2025_T3,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),694,438506
+2025_T3,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,64,94829
+2025_T3,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),70,52387
+2025_T3,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,28,52003
+2025_T3,microdato,asalariados,PP07H,1,IMPUTA,(vacia),9008,6143802
+2025_T3,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5358,3538418
+2025_T3,microdato,asalariados,PP07H,2,IMPUTA,1,34,45109
+2025_T3,microdato,asalariados,PP07H,1,IMPUTA,1,30,49720
+2025_T3,microdato,ocupados,CAT_OCUP,2,EMPLEO,2,3257,2155167
+2025_T3,microdato,ocupados,CAT_OCUP,3,EMPLEO,1,9038,6193522
+2025_T3,microdato,ocupados,CAT_OCUP,1,EMPLEO,2,197,100183
+2025_T3,microdato,ocupados,CAT_OCUP,3,EMPLEO,2,5392,3583527
+2025_T3,microdato,ocupados,CAT_OCUP,2,EMPLEO,1,1604,1169120
+2025_T3,microdato,ocupados,CAT_OCUP,1,EMPLEO,1,497,338323
+2025_T3,microdato,ocupados,CAT_OCUP,4,EMPLEO,2,70,52387
+2025_T3,microdato,ocupados,CAT_OCUP,2,EMPLEO,9,11,14044
+2025_T3,microdato,asalariados,PP07H,1,EMPLEO,1,9038,6193522
+2025_T3,microdato,asalariados,PP07H,2,EMPLEO,2,5392,3583527
+2025_T3,capa2,todos,condicion_actividad,Menor,"","",4883,3900863
+2025_T3,capa2,todos,condicion_actividad,Inactivo,"","",18630,11435665
+2025_T3,capa2,todos,condicion_actividad,Ocupado,"","",20066,13606273
+2025_T3,capa2,todos,condicion_actividad,Desocupado,"","",1303,957918
+2025_T3,capa2,todos,condicion_actividad,No respuesta,"","",64,69737
+2025_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4872,3338331
+2025_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,9038,6193522
+2025_T3,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,694,438506
+2025_T3,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5392,3583527
+2025_T3,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,70,52387
+2025_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4872,3338331
+2025_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,9038,6193522
+2025_T3,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,694,438506
+2025_T3,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5392,3583527
+2025_T3,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,70,52387
+2025_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Informal oficial,3257,2155167
+2025_T3,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Formal oficial,9038,6193522
+2025_T3,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Informal oficial,197,100183
+2025_T3,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Informal oficial,5392,3583527
+2025_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Formal oficial,1604,1169120
+2025_T3,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Formal oficial,497,338323
+2025_T3,capa2,ocupados,categoria_ocupacional,Familiar,formalidad_empleo,Informal oficial,70,52387
+2025_T3,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Ns/Nr,11,14044
+2025_T3,capa2,asalariados,desc_jubilatorio_asalariado,Si,formalidad_empleo,Formal oficial,9038,6193522
+2025_T3,capa2,asalariados,desc_jubilatorio_asalariado,No,formalidad_empleo,Informal oficial,5392,3583527
+2025_T4,microdato,todos,ESTADO,1,"","",19698,13503383
+2025_T4,microdato,todos,ESTADO,4,"","",4538,3814263
+2025_T4,microdato,todos,ESTADO,3,"","",18095,11559252
+2025_T4,microdato,todos,ESTADO,2,"","",1307,1092979
+2025_T4,microdato,todos,ESTADO,0,"","",65,62868
+2025_T4,microdato,ocupados,CAT_OCUP,3,PP07H,1,8815,6150297
+2025_T4,microdato,ocupados,CAT_OCUP,2,PP07H,0,4944,3340171
+2025_T4,microdato,ocupados,CAT_OCUP,1,PP07H,0,721,449459
+2025_T4,microdato,ocupados,CAT_OCUP,3,PP07H,2,5128,3508227
+2025_T4,microdato,ocupados,CAT_OCUP,4,PP07H,0,90,55229
+2025_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,(vacia),13884,9564195
+2025_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,(vacia),4919,3304045
+2025_T4,microdato,ocupados,CAT_OCUP,1,IMPUTA,(vacia),721,449459
+2025_T4,microdato,ocupados,CAT_OCUP,3,IMPUTA,1,59,94329
+2025_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,(vacia),86,47161
+2025_T4,microdato,ocupados,CAT_OCUP,2,IMPUTA,1,25,36126
+2025_T4,microdato,ocupados,CAT_OCUP,4,IMPUTA,1,4,8068
+2025_T4,microdato,asalariados,PP07H,1,IMPUTA,(vacia),8781,6096752
+2025_T4,microdato,asalariados,PP07H,2,IMPUTA,(vacia),5103,3467443
+2025_T4,microdato,asalariados,PP07H,2,IMPUTA,1,25,40784
+2025_T4,microdato,asalariados,PP07H,1,IMPUTA,1,34,53545
+2025_T4,microdato,ocupados,CAT_OCUP,3,EMPLEO,1,8815,6150297
+2025_T4,microdato,ocupados,CAT_OCUP,2,EMPLEO,1,1599,1214665
+2025_T4,microdato,ocupados,CAT_OCUP,1,EMPLEO,2,193,128704
+2025_T4,microdato,ocupados,CAT_OCUP,2,EMPLEO,2,3335,2115463
+2025_T4,microdato,ocupados,CAT_OCUP,3,EMPLEO,2,5128,3508227
+2025_T4,microdato,ocupados,CAT_OCUP,1,EMPLEO,1,528,320755
+2025_T4,microdato,ocupados,CAT_OCUP,4,EMPLEO,2,90,55229
+2025_T4,microdato,ocupados,CAT_OCUP,2,EMPLEO,9,10,10043
+2025_T4,microdato,asalariados,PP07H,1,EMPLEO,1,8815,6150297
+2025_T4,microdato,asalariados,PP07H,2,EMPLEO,2,5128,3508227
+2025_T4,capa2,todos,condicion_actividad,Ocupado,"","",19698,13503383
+2025_T4,capa2,todos,condicion_actividad,Menor,"","",4538,3814263
+2025_T4,capa2,todos,condicion_actividad,Inactivo,"","",18095,11559252
+2025_T4,capa2,todos,condicion_actividad,Desocupado,"","",1307,1092979
+2025_T4,capa2,todos,condicion_actividad,No respuesta,"","",65,62868
+2025_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,Si,8815,6150297
+2025_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,desc_jubilatorio_asalariado,No corresponde,4944,3340171
+2025_T4,capa2,ocupados,categoria_ocupacional,Patrón,desc_jubilatorio_asalariado,No corresponde,721,449459
+2025_T4,capa2,ocupados,categoria_ocupacional,Empleado,desc_jubilatorio_asalariado,No,5128,3508227
+2025_T4,capa2,ocupados,categoria_ocupacional,Familiar,desc_jubilatorio_asalariado,No corresponde,90,55229
+2025_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,Formal,8815,6150297
+2025_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,condicion_formalidad,No corresponde,4944,3340171
+2025_T4,capa2,ocupados,categoria_ocupacional,Patrón,condicion_formalidad,No corresponde,721,449459
+2025_T4,capa2,ocupados,categoria_ocupacional,Empleado,condicion_formalidad,No formal,5128,3508227
+2025_T4,capa2,ocupados,categoria_ocupacional,Familiar,condicion_formalidad,No corresponde,90,55229
+2025_T4,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Formal oficial,8815,6150297
+2025_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Formal oficial,1599,1214665
+2025_T4,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Informal oficial,193,128704
+2025_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Informal oficial,3335,2115463
+2025_T4,capa2,ocupados,categoria_ocupacional,Empleado,formalidad_empleo,Informal oficial,5128,3508227
+2025_T4,capa2,ocupados,categoria_ocupacional,Patrón,formalidad_empleo,Formal oficial,528,320755
+2025_T4,capa2,ocupados,categoria_ocupacional,Familiar,formalidad_empleo,Informal oficial,90,55229
+2025_T4,capa2,ocupados,categoria_ocupacional,Cuenta Propia,formalidad_empleo,Ns/Nr,10,10043
+2025_T4,capa2,asalariados,desc_jubilatorio_asalariado,Si,formalidad_empleo,Formal oficial,8815,6150297
+2025_T4,capa2,asalariados,desc_jubilatorio_asalariado,No,formalidad_empleo,Informal oficial,5128,3508227

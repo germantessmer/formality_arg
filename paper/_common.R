@@ -448,7 +448,7 @@ define_paper_macros <- function() {
     }
   })
   # Paso c (D-071): validación placebo por pseudo-retropredicción (e12a targets, e12b LASSO y e12c retropredicción
-  # por target, más los contratos de fidelidad del arnés); e12d solo aporta figuras
+  # por target, más los contratos de fidelidad del arnés); e12d aporta las figuras y el umbral de n de la Figura F.1
   c12a     <- get_contract("e12a_contrato_targets")
   c12b_cob <- get_contract(paste0("e12b_contrato_lasso_cobertura_paga_", SUF_GLM))
   c12b_sub <- get_contract(paste0("e12b_contrato_lasso_subocupacion_", SUF_GLM))
@@ -458,6 +458,7 @@ define_paper_macros <- function() {
   c12c_sub <- get_contract(paste0("e12c_contrato_backcast_subocupacion_", SUF_GLM))
   c12c_est <- get_contract(paste0("e12c_contrato_backcast_empleo_estatal_", SUF_GLM))
   c12c_fid <- get_contract(paste0("e12c_contrato_backcast_fidelidad_", SUF_GLM))
+  c12d     <- get_contract(paste0("e12d_contrato_reporte_", SUF_GLM))
 
   # Derivados de campos del contrato (paso 1, D-071): aritmética documentada, no estadísticos nuevos.
   # glmPctInactivos: "about X% of the full panel" (RESTAT) = 100 * n_inactivos_pred / n_panel_total.
@@ -2753,17 +2754,22 @@ define_paper_macros <- function() {
     # mayor brecha con la suma de probabilidades y 18-24 la menor con el umbral: si dejan de serlo, quedan en ??.
     local({
       kc <- as.data.frame(c12c_cob$correlatos)
-      # HC documentado: la Figura F.1 excluye los grupos con n < 100 (parámetro de e12d en la tesis); ningún contrato lo guarda
-      NMIN <- 100
-      if (!all(c("variante", "lectura", "agregacion", "muestra", "variable", "grupo", "n", "brecha_pp") %in% names(kc)))
-        return(c(mac("plCorrGapPatagProb", na_placeholder), mac("plCorrGapYoungCal", na_placeholder)))
+      # La Figura F.1 excluye los grupos con n menor que e12d$n_min_grupo_fig (registros persona-trimestre sin ponderar;
+      # el campo existe desde el 14/12/2026, Tesis 43). C8l-03 (Paper 38, 18/12): antes el 100 estaba escrito a mano aquí
+      # y en el texto; ahora sale del contrato y el texto usa \plCorrNmin
+      NMIN <- c12d$n_min_grupo_fig
+      if (!(length(NMIN) == 1L && is.numeric(NMIN) && is.finite(NMIN)) ||
+          !all(c("variante", "lectura", "agregacion", "muestra", "variable", "grupo", "n", "brecha_pp") %in% names(kc)))
+        return(c(mac("plCorrNmin", na_placeholder), mac("plCorrGapPatagProb", na_placeholder),
+                 mac("plCorrGapYoungCal", na_placeholder)))
       k <- kc[kc$variante == "con_theta" & kc$lectura == "no_asal_hibrida" & kc$muestra == "sin_pandemia" & kc$n >= NMIN, ]
       ext <- function(agr, variable, grupo, fun) {
         x <- k[k$agregacion == agr, ]
         v <- x$brecha_pp[x$variable == variable & x$grupo == grupo]
         if (length(v) == 1L && isTRUE(v == fun(x$brecha_pp))) v else NA_real_
       }
-      c(mac("plCorrGapPatagProb", pl1(ext("suma_prob", "region", "Patagonia", max))),
+      c(mac("plCorrNmin",         f0(NMIN)),
+        mac("plCorrGapPatagProb", pl1(ext("suma_prob", "region", "Patagonia", max))),
         mac("plCorrGapYoungCal",  pl1(ext("umbral_cal", "grupo_edad", "18-24", min))))
     }),
     mac("plCobAheadAll",         pl2(pl_adel("total"))),

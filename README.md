@@ -167,7 +167,7 @@ cd paper
 Rscript _pre-render.R
 ```
 
-The output was checked on 2026-12-18 against the frozen contracts. Of the 876 macros, 874 are identical to those of the manuscript's macro file. The other two, `plPreregCommit` and `plPreregDate`, are read from the git history of the authors' private repository, where the placebo protocol was committed on 2026-09-21 (commit `6074b42`). In this repository they come out as "??", and the script stops with an error and lists them.
+The output was checked on 2026-12-18 against the frozen contracts. Of the 877 macros, 875 are identical to those of the manuscript's macro file. The other two, `plPreregCommit` and `plPreregDate`, are read from the git history of the authors' private repository, where the placebo protocol was committed on 2026-09-21 (commit `6074b42`). In this repository they come out as "??", and the script stops with an error and lists them.
 
 The generators of the tables and figures of the manuscript are not included. They read the LaTeX sources of the manuscript under review.
 

@@ -618,6 +618,14 @@ define_paper_macros <- function() {
     mac("threshGLM", f3(safe_get(c08_glm, "umbral_calibracion"))),
     mac("threshLPM", f3(safe_get(c08_lpm, "umbral_calibracion"))),
     mac("threshSLS", f3(safe_get(c08_sls, "umbral_calibracion"))),
+    # Umbral calibrado sobre todos los ocupados (regla B), el que usan las retroproyecciones puras de D.1 y OA-D.1 y la
+    # comparación de asalariados de D.3 (ítems 104 y 35 de la revisión v4, 14/12/2026)
+    mac("threshAllGLM", f3(safe_get(c08_glm, "umbral_calibracion_regla_B"))),
+    mac("threshAllLPM", f3(safe_get(c08_lpm, "umbral_calibracion_regla_B"))),
+    mac("threshAllSLS", f3(safe_get(c08_sls, "umbral_calibracion_regla_B"))),
+    # Ocupados sin puntaje de factores (sin θ): se excluyen de la serie, de ahí 795.385 del panel contra 795.365 de la serie
+    # (ítems 149 y 47 de la revisión v4, 14/12/2026). Fuente: e08b, que arma la serie (Tesis 43, 93e4f24); antes, e12c
+    mac("nNoTheta", f0(safe_get(c08_glm, "n_sin_theta_ocup"))),
 
     # --- Youden thresholds ---
     mac("youdenGLM", f4(safe_get(c07b_glm, "umbral_youden"))),
@@ -802,6 +810,25 @@ define_paper_macros <- function() {
         mac("predShareSelfEmpMin", f1(de("Cuenta Propia", "share_bloque_min_trim"))),
         mac("predShareSelfEmpMax", f1(de("Cuenta Propia", "share_bloque_max_trim"))))
     },
+    # --- Trabajadores familiares y la regla (corrida 1 de la revisión v4; Germán, 14/12/2026): e13l ---
+    # famNpred: familiares del bloque predicho (2016Q4 a 2023Q3, sin ponderar), suma de e13l$serie$n del tramo histórico;
+    # famNobs: familiares observados en los nueve trimestres rediseñados (e13l$validacion_observados, modelo, observados).
+    # El texto dice que el GLM los clasifica a todos como informales, como haría la regla: si la tasa ponderada de la serie
+    # de algún trimestre histórico o la tasa predicha en los observados no es cero, las dos quedan en ??.
+    local({
+      z <- get_contract("e13l_contrato_proxy_maurizio", required = FALSE)
+      s <- if (is.null(z$serie)) NULL else as.data.frame(z$serie)
+      v <- if (is.null(z$validacion_observados)) NULL else as.data.frame(z$validacion_observados)
+      if (!is.data.frame(s) || !is.data.frame(v) || !all(c("grupo", "tramo", "n", "serie") %in% names(s)) ||
+          !all(c("grupo", "tramo", "clasificador", "n", "tasa_pred") %in% names(v)))
+        return(c(mac("famNpred", na_placeholder), mac("famNobs", na_placeholder)))
+      FAM <- "Familiar"   # HC documentado: rótulo del grupo en e13l (categoría ocupacional)
+      fs <- s[s$grupo == FAM & s$tramo == "historico", ]
+      fv <- v[v$grupo == FAM & v$tramo == "observados" & v$clasificador == "modelo", ]
+      ok <- nrow(fs) > 0L && !anyNA(fs$serie) && all(fs$serie == 0) && nrow(fv) == 1L && isTRUE(fv$tasa_pred == 0)
+      c(mac("famNpred", if (ok) f0(sum(fs$n)) else na_placeholder),
+        mac("famNobs",  if (ok) f0(fv$n) else na_placeholder))
+    }),
     # --- Ronda GT, nota F42: coeficientes del LPM y del SLS contra los efectos marginales del GLM ---
     # Predictores comunes a las dos tablas de coeficientes. La diferencia va en puntos porcentuales.
     {
@@ -832,7 +859,18 @@ define_paper_macros <- function() {
       }
       e3 <- de(li, "e3", "patrones_y_cuentapropistas"); e4 <- de(li, "e4_pp", "todos")
       a_w <- safe_get(ce, "resumen", "anteriores", "a_w", "valor"); a_nr <- safe_get(ce, "resumen", "anteriores", "a_nr_w", "valor")
-      c(mac("ruleAgreeNonwageMin",   f1(100 * min(e3))),
+      # No asalariados con DJA (PP07H) en los trimestres anteriores al rediseño, sin ponderar (informativas de e13e, desde
+      # Tesis 43). La oración del apéndice de la clasificación legada dice que ninguno responde «Sí» y que los que responden
+      # «No» son todos cuentapropistas: el conteo solo vale si se cumplen las dos cosas y hay al menos uno.
+      ant <- ce$grupos$anteriores
+      ie  <- as.data.frame(ce$informativas)
+      ok_ie <- length(ant) > 0 && all(c("trimestre", "noasal_n", "noasal_pp07h_1", "noasal_pp07h_2", "cprop_pp07h_2") %in% names(ie))
+      if (ok_ie) ie <- ie[ie$trimestre %in% ant, , drop = FALSE]
+      ok_ie <- ok_ie && nrow(ie) == length(ant) && !anyDuplicated(ie$trimestre)
+      ok_no <- ok_ie && sum(ie$noasal_pp07h_1) == 0 && sum(ie$cprop_pp07h_2) == sum(ie$noasal_pp07h_2) && sum(ie$cprop_pp07h_2) > 0
+      c(mac("legacyNoSelfEmpN",      f0(if (ok_no) sum(ie$cprop_pp07h_2) else NA_real_)),
+        mac("legacyNonwageN",        f0(if (ok_ie) sum(ie$noasal_n) else NA_real_)),
+        mac("ruleAgreeNonwageMin",   f1(100 * min(e3))),
         mac("ruleAgreeNonwageMax",   f1(100 * max(e3))),
         mac("ruleDiscordantOverlap", f0(sum(de(li, "disc", "todos")))),
         # la oración dice que la tasa de la regla supera a la oficial en cada trimestre: solo vale con mínimo positivo
@@ -936,6 +974,8 @@ define_paper_macros <- function() {
 
     "% --- 10i: Backcast with restricted factors ---",
     mac("backRestrCor",       f3(safe_get(get_contract("e09c_contrato_backcast_restr", required = FALSE), "cor_restr"))),
+    # Cantidad de trimestres sobre los que e09c compara las tasas (nota de la tabla OA-B.12; ítem 33 de la revisión v4)
+    mac("backRestrNtrim",     f0(safe_get(get_contract("e09c_contrato_backcast_restr", required = FALSE), "n_trimestres"))),
     mac("backRestrRmse",      f2(safe_get(get_contract("e09c_contrato_backcast_restr", required = FALSE), "rmse_restr"))),
     mac("backRestrMaxDelta",  f2(safe_get(get_contract("e09c_contrato_backcast_restr", required = FALSE), "max_delta_restr"))),
     mac("backNoTaCor",        f3(safe_get(get_contract("e09c_contrato_backcast_restr", required = FALSE), "cor_no_tA"))),
@@ -1079,6 +1119,47 @@ define_paper_macros <- function() {
         mac("oowBackMaeAll", de_rs(atras_rs, "todos")),
         mac("oowFwdErr",     de_rs(control_rs, "no_vistos")),
         mac("oowFwdErrAll",  de_rs(control_rs, "todos")))
+    }),
+
+    "% --- Tasa constante de la ventana contra el GLM fuera de la ventana (ítem 7 de la revisión v4; Germán, 14/12/2026): e08b ---",
+    # La tasa constante predice en cada trimestre fuera de la ventana la tasa observada del bloque no asalariado en la
+    # ventana (calibracion_tau$tasa_obs, la de \blockObsRateWindow). MAE de la tasa trimestral del bloque predicho, en pp,
+    # con las viviendas no vistas y con todas: en los cuatro trimestres anteriores (anio_opuesto, junto a \oowBackMae y
+    # \oowBackMaeAll) y en los cinco (más el de control, 2025Q4), para el GLM con el umbral vigente y para la constante.
+    # El texto dice que la constante tiene menor error que el GLM en las cuatro lecturas: si alguna no se cumple, o si
+    # falta un trimestre, todas quedan en ??.
+    local({
+      nombres <- c("oowBackMaeConst", "oowBackMaeAllConst", "oowFiveMae", "oowFiveMaeAll", "oowFiveMaeConst",
+                   "oowFiveMaeAllConst")
+      fm  <- if (is.null(c08_glm) || is.null(c08_glm$fuera_muestra)) NULL else as.data.frame(c08_glm$fuera_muestra)
+      tau <- if (is.null(c08_glm)) NA_real_ else safe_get(c08_glm, "calibracion_tau", "tasa_obs")
+      if (!is.data.frame(fm) || !all(c("tramo", "muestra", "universo", "tasa_obs", "tasa_pred_cal") %in% names(fm)) ||
+          !is.numeric(tau) || length(tau) != 1L || is.na(tau))
+        return(vapply(nombres, mac, character(1), value = na_placeholder, USE.NAMES = FALSE))
+      fm <- fm[fm$universo == "bloque_predicho", ]
+      atras <- fm$tramo == "anio_opuesto"
+      cinco <- atras | grepl("^control_", fm$tramo)
+      mae <- function(sel, muestra, pred) {
+        x <- fm[sel & fm$muestra == muestra, ]
+        if (nrow(x) == 0L) NA_real_ else 100 * mean(abs(pred(x) - x$tasa_obs))
+      }
+      glm <- function(x) x$tasa_pred_cal
+      cte <- function(x) rep(tau, nrow(x))
+      v <- c(gA  = mae(atras, "no_vistos", glm), cA  = mae(atras, "no_vistos", cte),
+             gAa = mae(atras, "todos", glm),     cAa = mae(atras, "todos", cte),
+             g5  = mae(cinco, "no_vistos", glm), c5  = mae(cinco, "no_vistos", cte),
+             g5a = mae(cinco, "todos", glm),     c5a = mae(cinco, "todos", cte))
+      n_ok <- all(vapply(c("no_vistos", "todos"), function(m)
+        sum(atras & fm$muestra == m) == 4L && sum(cinco & fm$muestra == m) == 5L, logical(1)))
+      ok <- n_ok && !anyNA(v) && v[["cA"]] < v[["gA"]] && v[["cAa"]] < v[["gAa"]] &&
+        v[["c5"]] < v[["g5"]] && v[["c5a"]] < v[["g5a"]]
+      val <- function(k) if (isTRUE(ok)) f2(v[[k]]) else na_placeholder
+      c(mac("oowBackMaeConst",    val("cA")),
+        mac("oowBackMaeAllConst", val("cAa")),
+        mac("oowFiveMae",         val("g5")),
+        mac("oowFiveMaeAll",      val("g5a")),
+        mac("oowFiveMaeConst",    val("c5")),
+        mac("oowFiveMaeAllConst", val("c5a")))
     }),
 
     "% --- Prueba de tres ventanas con D-113 (decisión n.º 59 de Germán, 7/12/2026): e13c, sexto desvío ---",
@@ -1339,7 +1420,7 @@ define_paper_macros <- function() {
     mac("dltIntRsqLPM",   f4(safe_get(get_contract(paste0("e07d_contrato_interacciones_", SUF_LPM)), "delta_r2"))),
     mac("dltIntRsqGLM",   f4(safe_get(get_contract(paste0("e07i_contrato_interacciones_", SUF_GLM)), "delta_pseudo_r2"))),
     mac("dltIntAucLPM",  f4(safe_get(get_contract(paste0("e07d_contrato_interacciones_", SUF_LPM)), "delta_auc_vs_07b"))),
-    mac("dltIntAucGLM",  f4(safe_get(get_contract(paste0("e07i_contrato_interacciones_", SUF_GLM)), "delta_auc_vs_07b"))),
+    # dltIntAucGLM se define más abajo (bloque e07i, Paper 36): delta_auc_vs_07b comparaba el LASSO de e07i con el GLM de e07g
 
     "% --- 10e: SIPA external validation ---",
     mac("sipaCorTotalNivel",  f3(safe_get(get_contract("e09f_contrato_sipa_validation", required = FALSE), "cor_total_nivel"))),
@@ -1434,9 +1515,12 @@ define_paper_macros <- function() {
       d <- safe_get(c02a, "tasa_indep_two");  t <- safe_get(c02a, "tasa_indep_all")
       if (isTRUE(d < p / 2) && isTRUE(t == 0) && isTRUE(a >= p)) f1(p) else na_placeholder
     })),
-    mac("sensIndepAny",  f0(safe_get(get_contract("e02a_contrato_sensibilidad_reglas", required = FALSE), "tasa_indep_any"))),
-    mac("sensIndepTwo",  f0(safe_get(get_contract("e02a_contrato_sensibilidad_reglas", required = FALSE), "tasa_indep_two"))),
-    mac("sensIndepAll",  f0(safe_get(get_contract("e02a_contrato_sensibilidad_reglas", required = FALSE), "tasa_indep_all"))),
+    # C8-01 (Paper 36, 14/12/2026, decisión de Germán «un decimal»): con un decimal, como el resto de la tabla
+    # tab:sensitivity-rules y como el 37.4 con el que se comparan. La tasa any-of sale del campo sin redondear: tasa_indep_any
+    # ya viene redondeada a 42.5 y f0() la llevaba a 42 (doble redondeo). sensIndepAll reemplaza el «0.0» escrito a mano.
+    mac("sensIndepAny",  f1(safe_get(get_contract("e02a_contrato_sensibilidad_reglas", required = FALSE), "tasa_indep_any_sin_redondear"))),
+    mac("sensIndepTwo",  f1(safe_get(get_contract("e02a_contrato_sensibilidad_reglas", required = FALSE), "tasa_indep_two"))),
+    mac("sensIndepAll",  f1(safe_get(get_contract("e02a_contrato_sensibilidad_reglas", required = FALSE), "tasa_indep_all"))),
     mac("sensPctNonwage", f0(safe_get(get_contract("e02a_contrato_sensibilidad_reglas", required = FALSE), "pct_nonwage"))),
     # Legacy-vs-restrictive-rule gaps (cross 09c legacy mean with 10h restrictive rates)
     {
@@ -2003,6 +2087,52 @@ define_paper_macros <- function() {
     mac("nInteractGLM",    f0(c07d_glm$n_interact_estable %||% NA_real_)),
     mac("nInteractLPM",    f0(c07d_lpm$n_interact_estable %||% NA_real_)),
     mac("nInteractSLS",    f0(c07d_sls$n_interact_estable %||% NA_real_)),
+    # Prueba de interacciones sección × categoría ocupacional del GLM (e07i), que el apéndice informa (decisión de
+    # Germán, 14/12/2026). Paper 36: se comparan los dos GLM posteriores a la selección sobre las mismas filas de prueba
+    # (auc_test_post de e07i contra auc_roc de e07g), no el LASSO de e07i contra el GLM de e07g; DeLong pareado.
+    # Frenos (el texto dice que el AUC sube y que la calibración mejora): el intervalo de DeLong tiene que excluir el
+    # cero, la diferencia tiene que cerrar con los dos AUC y el AUC base de e07i tiene que ser el de e07g; el
+    # Hosmer-Lemeshow del GLM posterior con interacciones tiene que ser menor que el de e07g. Si no, quedan en ??.
+    local({
+      a_int  <- c07d_glm$auc_test_post %||% NA_real_
+      a_base <- safe_get(c07b_glm, "auc_roc")
+      d      <- c07d_glm$delong_diff %||% NA_real_
+      lo     <- c07d_glm$delong_ci_lo %||% NA_real_
+      hi     <- c07d_glm$delong_ci_hi %||% NA_real_
+      ok_auc <- isTRUE(lo > 0) &&
+                isTRUE(abs(a_int - a_base - d) < 1e-6) &&               # HC documentado: tolerancia numérica, no umbral sustantivo
+                isTRUE(abs((c07d_glm$auc_base_07b %||% NA_real_) - a_base) < 1e-9)
+      hl_int <- c07d_glm$hl_stat_post %||% NA_real_
+      ok_hl  <- isTRUE(hl_int < safe_get(c07b_glm, "hl_stat"))
+      c(mac("nInteractCandGLM", f0(c07d_glm$n_interact_candidatas %||% NA_real_)),
+        mac("aucIntGLM",        if (ok_auc) f4(a_int)  else na_placeholder),
+        mac("aucIntBaseGLM",    if (ok_auc) f4(a_base) else na_placeholder),
+        mac("dltIntAucGLM",     if (ok_auc) f4(d)      else na_placeholder),
+        mac("dltIntAucLoGLM",   if (ok_auc) f4(lo)     else na_placeholder),
+        mac("dltIntAucHiGLM",   if (ok_auc) f4(hi)     else na_placeholder),
+        mac("hlStatIntGLM",     if (ok_hl)  f2(hl_int) else na_placeholder),
+        mac("hlPvalIntGLM",     if (ok_hl)  f3(c07d_glm$hl_pval_post %||% NA_real_) else na_placeholder))
+    }),
+    # Retroproyección del GLM con las interacciones de e07i (e08b --variante interacciones, Tesis 43, 14/12/2026;
+    # decisión de Germán): diferencia de la tasa ponderada de los ocupados, interacciones menos base, en pp, en los
+    # trimestres retroproyectados (_retro). hib = serie puente (híbrida, la canónica); cal = clasificación de todos los
+    # ocupados con el umbral calibrado. Freno: el texto dice que la serie puente se mueve menos que la clasificación de
+    # todos los ocupados; si deja de ser así, o si falta algún campo, quedan en ??.
+    local({
+      bi    <- get_contract(paste0("e08b_contrato_interacciones_", SUF_GLM), required = FALSE)
+      hmax  <- safe_get(bi, "hib_retro", "dif_max_abs_pp")
+      hmed  <- safe_get(bi, "hib_retro", "dif_media_abs_pp")
+      cmax  <- safe_get(bi, "cal_retro", "dif_max_abs_pp")
+      cmed  <- safe_get(bi, "cal_retro", "dif_media_abs_pp")
+      # El texto compara además el máximo de la serie puente con el ancho medio de sus bandas bootstrap (\ciAvgWidth, e09d,
+      # misma serie híbrida canónica y mismos trimestres): tiene que ser menor.
+      ciw   <- safe_get(get_contract("e09d_contrato_ci_bootstrap", required = FALSE), "avg_ci95_width_pp")
+      ok    <- !anyNA(c(hmax, hmed, cmax, cmed, ciw)) && hmax < cmax && hmed < cmed && hmax < ciw
+      c(mac("backIntHibMaxGLM",  if (ok) f2(hmax) else na_placeholder),
+        mac("backIntHibMeanGLM", if (ok) f2(hmed) else na_placeholder),
+        mac("backIntCalMaxGLM",  if (ok) f2(cmax) else na_placeholder),
+        mac("backIntCalMeanGLM", if (ok) f2(cmed) else na_placeholder))
+    }),
     "% === END MAIN MACROS ==="
   )
 
@@ -2618,6 +2748,24 @@ define_paper_macros <- function() {
             mac("plCorrGapMidAgeProb", if (ok) pl1(med) else na_placeholder))
         }))
     },
+    # Ítems 102 y 40 de la revisión v4 (14/12/2026): extremos de las brechas por grupo de la Figura F.1 (bloque no
+    # asalariado, especificación con factores, trimestres históricos sin pandemia). El texto dice que Patagonia es la
+    # mayor brecha con la suma de probabilidades y 18-24 la menor con el umbral: si dejan de serlo, quedan en ??.
+    local({
+      kc <- as.data.frame(c12c_cob$correlatos)
+      # HC documentado: la Figura F.1 excluye los grupos con n < 100 (parámetro de e12d en la tesis); ningún contrato lo guarda
+      NMIN <- 100
+      if (!all(c("variante", "lectura", "agregacion", "muestra", "variable", "grupo", "n", "brecha_pp") %in% names(kc)))
+        return(c(mac("plCorrGapPatagProb", na_placeholder), mac("plCorrGapYoungCal", na_placeholder)))
+      k <- kc[kc$variante == "con_theta" & kc$lectura == "no_asal_hibrida" & kc$muestra == "sin_pandemia" & kc$n >= NMIN, ]
+      ext <- function(agr, variable, grupo, fun) {
+        x <- k[k$agregacion == agr, ]
+        v <- x$brecha_pp[x$variable == variable & x$grupo == grupo]
+        if (length(v) == 1L && isTRUE(v == fun(x$brecha_pp))) v else NA_real_
+      }
+      c(mac("plCorrGapPatagProb", pl1(ext("suma_prob", "region", "Patagonia", max))),
+        mac("plCorrGapYoungCal",  pl1(ext("umbral_cal", "grupo_edad", "18-24", min))))
+    }),
     mac("plCobAheadAll",         pl2(pl_adel("total"))),
     mac("plCobAheadConst",       pl2(pl_adel("total", "brecha_pp_N1"))),
     mac("plCobAheadSeason",      pl2(pl_adel("total", "brecha_pp_N2"))),

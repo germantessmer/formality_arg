@@ -15,6 +15,9 @@
 # OUTPUTS:
 #   DIR_DATOS     / 08_panel_formalidad_{GLM}.rds   (~100 cols, LPM + 10 GLM)
 #   DIR_CONTRATOS / e08b_contrato_backcasting_{GLM}.rds
+#   Con --variante interacciones (D-123; Paper 36, 14/12/2026): lee la receta, el LASSO y el GLM posterior de
+#   e07i (PATH_07D_*), no escribe panel ni contrato base, escribe PATH_08_CONTRATO_INTER_GLM (tasa por
+#   trimestre base contra interacciones) y sus controles van a DIR_CONTROLES/variante_interacciones.
 #
 # DIFERENCIAS CLAVE vs e08a_backcasting_LPM.R:
 #   - Panel INPUT es el panel LPM (90 cols), NO 06_theta_predichos.rds
@@ -127,6 +130,29 @@ PATH_07B_CONTRATO <- file.path(DIR_CONTRATOS, paste0("e07g_contrato_postlasso_",
 PATH_PANEL_OUT    <- file.path(DIR_DATOS,     paste0("08_panel_formalidad_", SUFIJO, ".rds"))
 PATH_CONTRATO_OUT <- file.path(DIR_CONTRATOS, paste0("e08b_contrato_backcasting_", SUFIJO, ".rds"))
 
+# ── Variante por argumento (D-123; Paper 36, pedido de Germán del 14/12/2026) ──
+# Rscript e08b_backcasting_GLM.R --variante interacciones: la misma retroproyección con la receta, el LASSO,
+# el GLM posterior y el umbral de Youden de e07i. Calibración τ, regla híbrida y fuera de muestra corren igual.
+# No escribe el panel ni el contrato base: escribe PATH_08_CONTRATO_INTER_GLM, la comparación por trimestre con
+# la serie base (PATH_08_PANEL_GLM), y sus controles van a una subcarpeta (controles.csv queda como la referencia).
+e08b_args     <- commandArgs(trailingOnly = TRUE)
+e08b_i_var    <- match("--variante", e08b_args)
+E08B_VARIANTE <- if (is.na(e08b_i_var)) "base" else e08b_args[e08b_i_var + 1L]
+if (!E08B_VARIANTE %in% c("base", "interacciones"))
+  stop("❌ e08b: --variante admite «interacciones» (sin argumento, la serie base); llegó «", E08B_VARIANTE, "»", call. = FALSE)
+if (E08B_VARIANTE == "interacciones") {
+  DIR_CONTROLES <- file.path(DIR_CONTROLES, "variante_interacciones")
+  dir.create(DIR_CONTROLES, showWarnings = FALSE, recursive = TRUE)
+  PATH_MODELO       <- PATH_07D_MODELO_GLM
+  PATH_RECIPE       <- PATH_07D_RECIPE_GLM
+  PATH_PANEL_OUT    <- NA_character_            # no se escribe panel
+  PATH_CONTRATO_OUT <- PATH_08_CONTRATO_INTER_GLM
+  hard_stop(AJUSTE_PROYECCION == "posterior" && file.exists(PATH_07D_CONTRATO_GLM) && file.exists(PATH_08_PANEL_GLM),
+            "e08b --variante interacciones: requiere el ajuste posterior, el contrato de e07i y el panel base de e08b")
+  cat("  VARIANTE: interacciones (e07i) — controles en", DIR_CONTROLES, "\n")
+}
+rm(e08b_args, e08b_i_var)
+
 
 # 🪫 1. CARGA DE DATOS Y OBJETOS ------------------------------------------------
 cat("── 1. Carga de datos y objetos ────────────────────────────────────\n")
@@ -174,6 +200,17 @@ if (AJUSTE_PROYECCION == "posterior")
             "e08b: el contrato de e07g no trae coef_post de un posterior que convergió (D-105, DP-5)",
             id = "F-08B-COEF-POST", metrica = "contrato de e07g con coef_post de un posterior que convergió (1 = sí)",
             valor = as.numeric(!is.null(c07b$coef_post) && isTRUE(c07b$post_convergio)), umbral = 1)
+# Coeficientes con que se proyecta: los de e07g, o los del GLM posterior de e07i con la variante
+e08b_coef_post <- c07b$coef_post
+if (E08B_VARIANTE == "interacciones") {
+  c07d <- readRDS(PATH_07D_CONTRATO_GLM)
+  hard_stop(!is.null(c07d$coef_post) && isTRUE(c07d$post_convergio) && is.numeric(c07d$umbral_youden_post) &&
+              c07d$umbral_youden_post > 0 && c07d$umbral_youden_post < 1,
+            "e08b --variante interacciones: el contrato de e07i no trae coef_post convergido ni umbral_youden_post en (0, 1)",
+            id = "F-08B-COEF-POST-INTER", metrica = "contrato de e07i con coef_post y umbral_youden_post (1 = sí)",
+            valor = as.numeric(!is.null(c07d$coef_post) && isTRUE(c07d$post_convergio)), umbral = 1)
+  e08b_coef_post <- c07d$coef_post
+}
 
 # D-100 (DD-19, A15 de §3.13): los valores con que la receta preparada llena todo NA de un predictor:
 # la moda de entrenamiento de cada nominal (step_impute_mode; sección, calificación y categoría entre
@@ -204,7 +241,7 @@ cat("  Modelo GLM (cv.glmnet binomial): λ.1se =", round(cv_fit$lambda.1se, 6), 
 cat("  Vars seleccionadas (c07a):", c07a$n_vars_sel_1se, "\n")
 
 # ── Umbral Youden desde contrato (fuente primaria) ────────────────────────────
-umbral <- c07b$umbral_youden   # D-065: un solo campo, sin nombres alternativos
+umbral <- if (E08B_VARIANTE == "interacciones") c07d$umbral_youden_post else c07b$umbral_youden   # D-065: un solo campo
 # D-066: el p-valor de Hosmer-Lemeshow viene del contrato de e07g (hasta D-066 el contrato de
 # e08b llevaba 0,457 escrito a mano, y los reportes de e08h lo leían de ahí)
 hl_pval_07b <- c07b$hl_pval
@@ -297,6 +334,19 @@ panel %>%
     .groups = "drop"
   ) %>%
   print()
+
+# Ronda v4 (Paper 35, 14/12/2026): ocupados sin θ, que la serie excluye (tipo «Sin_theta», no se imputan),
+# en número y en peso ponderado sobre los ocupados del panel
+e08b_ocup      <- panel$condicion_actividad == "Ocupado"
+e08b_sin_theta <- e08b_ocup & (is.na(panel$theta_A) | is.na(panel$theta_B))
+hard_stop(all(panel$tipo_estimacion_pea[e08b_sin_theta] == "Sin_theta"),
+          "e08b: hay ocupados sin θ que no están marcados Sin_theta", id = "F-08B-SIN-THETA")
+e08b_n_ocupados          <- sum(e08b_ocup)
+e08b_n_sin_theta_ocup    <- sum(e08b_sin_theta)
+e08b_pct_sin_theta_ocup_w <- 100 * sum(panel$pondera[e08b_sin_theta]) / sum(panel$pondera[e08b_ocup])
+cat(sprintf("  Ocupados sin θ: %d de %d (%.4f%% ponderado)\n", e08b_n_sin_theta_ocup, e08b_n_ocupados,
+            e08b_pct_sin_theta_ocup_w))
+rm(e08b_ocup, e08b_sin_theta)
 
 cat("  Rango de edad:", range(panel$edad, na.rm = TRUE), "\n")
 cat("  N en rango", EDAD_MIN, "-", EDAD_MAX, ":",
@@ -515,7 +565,7 @@ rm(baked_union, features_union); gc(verbose = FALSE)
 cat("  Ejecutando predict(cv_fit, type = 'response', s = 'lambda.1se')...\n")
 tic("predict")
 if (AJUSTE_PROYECCION == "posterior") {   # D-105 (DP-8): el posterior de e07g por el camino único (DP-7)
-  pred_raw <- predecir_posterior(X_union, c07b$coef_post, "binomial")
+  pred_raw <- predecir_posterior(X_union, e08b_coef_post, "binomial")   # e07g, o e07i con la variante
   # D-106: e09c sigue clasificando probabilidades del LASSO penalizado (DP-2); su τ de todos los
   # ocupados se calibra sobre esas probabilidades (§8e, umbral_calibracion_regla_B_penalizado), como
   # el τ del LASSO del placebo (DP-13). Solo con el posterior: con el penalizado es el mismo τ.
@@ -1061,10 +1111,12 @@ cat("  [✅] Panel final ensamblado\n")
 # 🪫 11. GUARDADO: PANEL + CONTRATO ---------------------------------------------
 cat("\n── 11. Guardado de outputs ─────────────────────────────────────────\n")
 
-# 11a. Panel final
+# 11a. Panel final (la variante no escribe panel: D-123, sin copias)
+if (E08B_VARIANTE == "base") {
 saveRDS(panel, PATH_PANEL_OUT)
 cat("  [✅] Panel guardado:", basename(PATH_PANEL_OUT), "\n")
 cat("       ", format(nrow(panel), big.mark = ","), "×", ncol(panel), "\n")
+}
 
 # 11b. Contrato
 # D-100 (DD-3): la tasa calibrada de los desocupados con la columna _ocup (τ de todos los ocupados;
@@ -1108,6 +1160,10 @@ contrato_08 <- list(
   fecha               = Sys.time(),
   sufijo_modelo       = SUFIJO,
   ajuste_proyeccion   = AJUSTE_PROYECCION,   # D-105 (DP-4)
+  # Ronda v4 (Paper 35, 14/12/2026): ocupados del panel y los sin θ que la serie excluye
+  n_ocupados_panel        = e08b_n_ocupados,
+  n_sin_theta_ocup        = e08b_n_sin_theta_ocup,
+  pct_sin_theta_ocup_pond = e08b_pct_sin_theta_ocup_w,
 
   # Modelo usado
   modelo_origen       = if (AJUSTE_PROYECCION == "posterior") "07g (posterior sin penalizar, glm binomial, D-105)" else "07b (base, sin interacciones, cv.glmnet binomial)",
@@ -1261,8 +1317,79 @@ if (AJUSTE_PROYECCION == "posterior") contrato_08$separacion_post_pct <- e08b_pc
 # D-106 (campo nuevo, solo con el posterior): τ de todos los ocupados calibrado sobre las probabilidades
 # del LASSO penalizado, con la regla y la población de umbral_calibracion_regla_B; lo lee e09c (DP-2)
 if (AJUSTE_PROYECCION == "posterior") contrato_08$umbral_calibracion_regla_B_penalizado <- e08b_tau_B_pen$umbral
+if (E08B_VARIANTE == "base") {
 saveRDS(contrato_08, PATH_CONTRATO_OUT)
 cat("  [✅] Contrato guardado:", basename(PATH_CONTRATO_OUT), "\n")
+} else {
+  # 11c. Variante interacciones: tasa de formalidad de los ocupados por trimestre, ponderada por pondera, con la
+  # serie híbrida PEA (la canónica, la que extrae e11a) y con la clase calibrada de todos los ocupados (_ocup),
+  # base (panel de e08b) contra interacciones (este panel). Diferencias en puntos porcentuales.
+  e08b_cols <- c(ID_VAR, "periodo_id", "pondera", "condicion_actividad", COL_HIBRIDA_PEA, COL_CLASE_CAL_OCUP_PEA)
+  hard_stop(all(e08b_cols %in% names(panel)), "e08b --variante interacciones: faltan columnas en el panel de la variante")
+  panel <- panel[, e08b_cols]; gc(verbose = FALSE)
+  e08b_base <- readRDS(PATH_08_PANEL_GLM)
+  hard_stop(all(e08b_cols %in% names(e08b_base)), "e08b --variante interacciones: faltan columnas en el panel base")
+  e08b_base <- e08b_base[, e08b_cols]; gc(verbose = FALSE)
+  # Mismas filas, en el mismo orden y con el mismo ponderador: ata el panel base a la entrada de esta corrida
+  hard_stop(nrow(e08b_base) == nrow(panel) && identical(e08b_base[[ID_VAR]], panel[[ID_VAR]]) &&
+              identical(e08b_base$periodo_id, panel$periodo_id) && identical(e08b_base$pondera, panel$pondera),
+            "e08b --variante interacciones: el panel base no tiene las mismas filas, orden o pondera que esta corrida",
+            id = "F-08B-INTER-FILAS", metrica = "filas del panel base distintas de las de la variante", valor = 0L,
+            umbral = 0, n = nrow(panel))
+  e08b_tasa <- function(d, col) {
+    ok <- d$condicion_actividad %in% "Ocupado" & d[[col]] %in% c("Formal", "Informal")
+    data.frame(periodo_id = d$periodo_id[ok], w = d$pondera[ok], f = d[[col]][ok] == "Formal") %>%
+      group_by(periodo_id) %>% summarise(tasa = sum(w * f) / sum(w), .groups = "drop")
+  }
+  e08b_comp <- e08b_tasa(e08b_base, COL_HIBRIDA_PEA) %>% rename(tasa_hib_base = tasa) %>%
+    full_join(e08b_tasa(panel, COL_HIBRIDA_PEA) %>% rename(tasa_hib_inter = tasa), by = "periodo_id") %>%
+    full_join(e08b_tasa(e08b_base, COL_CLASE_CAL_OCUP_PEA) %>% rename(tasa_cal_base = tasa), by = "periodo_id") %>%
+    full_join(e08b_tasa(panel, COL_CLASE_CAL_OCUP_PEA) %>% rename(tasa_cal_inter = tasa), by = "periodo_id") %>%
+    arrange(periodo_id) %>%
+    mutate(dif_hib_pp = 100 * (tasa_hib_inter - tasa_hib_base),
+           dif_cal_pp = 100 * (tasa_cal_inter - tasa_cal_base),
+           retroproyectado = !periodo_id %in% TRIMESTRES_OBSERVADOS) %>%
+    as.data.frame()
+  hard_stop(!anyNA(e08b_comp[, c("tasa_hib_base", "tasa_hib_inter", "tasa_cal_base", "tasa_cal_inter")]) &&
+              any(e08b_comp$retroproyectado),
+            "e08b --variante interacciones: hay trimestres sin tasa en alguna de las dos series, o ninguno retroproyectado")
+  e08b_resumir <- function(dif, trim) {
+    k <- which.max(abs(dif))
+    list(dif_max_abs_pp = abs(dif[k]), dif_max_pp = dif[k], trimestre_max = trim[k], dif_media_abs_pp = mean(abs(dif)))
+  }
+  e08b_r <- e08b_comp$retroproyectado
+  e08b_base_c08 <- readRDS(PATH_08_CONTRATO_GLM)
+  contrato_inter <- list(
+    script     = "e08b_backcasting_GLM.R --variante interacciones",
+    fecha      = Sys.time(),
+    modelo     = "GLM posterior de e07i (interacciones sección × categoría ocupacional)",
+    n_trimestres = nrow(e08b_comp), n_retroproyectados = sum(e08b_r),
+    umbral_youden_inter      = umbral,
+    umbral_calibracion_inter = umbral_calibracion,
+    umbral_calibracion_base  = e08b_base_c08$umbral_calibracion,
+    # τ de todos los ocupados: el que define la columna _ocup (tasa_cal_*)
+    umbral_calibracion_regla_B_inter = e08b_tau_B$umbral,
+    umbral_calibracion_regla_B_base  = e08b_base_c08$umbral_calibracion_regla_B,
+    auc_holdout_inter = if (is.null(metricas_holdout)) NA_real_ else metricas_holdout$auc,
+    auc_holdout_base  = e08b_base_c08$metricas_holdout$auc %||% NA_real_,
+    hib_retro  = e08b_resumir(e08b_comp$dif_hib_pp[e08b_r], e08b_comp$periodo_id[e08b_r]),
+    hib_todos  = e08b_resumir(e08b_comp$dif_hib_pp,         e08b_comp$periodo_id),
+    cal_retro  = e08b_resumir(e08b_comp$dif_cal_pp[e08b_r], e08b_comp$periodo_id[e08b_r]),
+    cal_todos  = e08b_resumir(e08b_comp$dif_cal_pp,         e08b_comp$periodo_id),
+    por_trimestre = e08b_comp
+  )
+  saveRDS(contrato_inter, PATH_CONTRATO_OUT)
+  cat("  [✅] Contrato de comparación guardado:", basename(PATH_CONTRATO_OUT), "\n")
+  cat(sprintf("  Híbrida, retroproyectados: dif. máx. abs. %.2f pp (%s) | media abs. %.2f pp\n",
+              contrato_inter$hib_retro$dif_max_abs_pp, contrato_inter$hib_retro$trimestre_max,
+              contrato_inter$hib_retro$dif_media_abs_pp))
+  cat(sprintf("  Calibrada _ocup, retroproyectados: dif. máx. abs. %.2f pp (%s) | media abs. %.2f pp\n",
+              contrato_inter$cal_retro$dif_max_abs_pp, contrato_inter$cal_retro$trimestre_max,
+              contrato_inter$cal_retro$dif_media_abs_pp))
+  cat(sprintf("  τ calibración: base %.4f | interacciones %.4f | Youden interacciones %.4f\n",
+              contrato_inter$umbral_calibracion_base, umbral_calibracion, umbral))
+  rm(e08b_base, e08b_comp, e08b_r, e08b_base_c08, e08b_tasa, e08b_resumir, e08b_cols); gc(verbose = FALSE)
+}
 
 
 # 📑 Checklist -----------------------------------------------------------------

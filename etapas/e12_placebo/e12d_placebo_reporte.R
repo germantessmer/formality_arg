@@ -786,6 +786,7 @@ contrato_e12d <- list(
   sufijo_modelo    = SUFIJO_MODELO_GLM,
   variante_figuras = VARIANTE_REF,
   muestra_figuras  = MUESTRA_REF,
+  n_min_grupo_fig  = PLACEBO_N_MIN_GRUPO_FIG,   # ronda v4 (Paper 35, 14/12/2026): la figura de correlatos excluye grupos con n menor
   html             = PATH_E12D_HTML,
   fuentes          = as.data.frame(fuentes),
   figuras          = as.data.frame(figuras),

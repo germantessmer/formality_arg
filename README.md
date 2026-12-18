@@ -14,7 +14,7 @@ This repository holds the R pipeline that produces the results of the paper. The
 
 The panel covers 37 quarters, 2016Q4 to 2025Q4. The redesigned questionnaire starts in 2023Q4.
 
-The code mirrors the authors' single production pipeline, the one that produced the final frozen run of the paper (11 and 12 December 2026). The runner, the child runs, `config/`, `lib/` and `etapas/` are copied from it byte for byte. This layout replaces the one published in June 2026 (`script/00_diccionarios` to `script/07_robusto`, `00_master_runner.R`), which is no longer in the repository.
+The code mirrors the authors' single production pipeline, the one that produced the final frozen run of the paper (11 and 12 December 2026). The runner, the child runs, `config/`, `lib/` and `etapas/` are copied from it byte for byte. Between 12 and 14 December 2026, the stages `e02a`, `e07i`, `e08b`, `e09c`, `e12d` and `e13e` of that run added fields to their contracts, which the final version of the manuscript reads; the fields that already existed did not change. This package was updated on 2026-12-18 with those stages. This layout replaces the one published in June 2026 (`script/00_diccionarios` to `script/07_robusto`, `00_master_runner.R`), which is no longer in the repository.
 
 Code and comments are in Spanish. The documentation is in English. Code comments cite decision identifiers (`D-xxx`) of the authors' internal project log, which is not distributed.
 
@@ -55,13 +55,13 @@ Code and comments are in Spanish. The documentation is in English. Code comments
 
 The pipeline reads the EPH in its "capa 2" form, a derived layer of the authors' EPH processing project (`eph_full`). Capa 2 is not published. The public input is "capa 1", available from the Dataverse of Universidad Nacional de Rosario. Please cite this dataset as:
 
-> Tessmer, Germán; Moleres, Santiago; Hess, Laureano Elian, 2024, "Encuesta Permanente de Hogares de Argentina (EPH - Observatorio). Explicada, etiquetada y ampliada", https://doi.org/10.57715/UNR/BL85Z8, RDA UNR, V3.
+> Tessmer, Germán; Moleres, Santiago; Hess, Laureano Elian, 2024, "Encuesta Permanente de Hogares de Argentina (EPH - Observatorio). Explicada, etiquetada y ampliada", https://doi.org/10.57715/UNR/BL85Z8, RDA UNR, V9.
 
 - DOI: [10.57715/UNR/BL85Z8](https://doi.org/10.57715/UNR/BL85Z8)
 
 The script `00_prepara_capa2.R` takes the capa 1 files to the capa 2 form the pipeline reads. [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) documents this step and its verification.
 
-**Pending capa 1 release.** The final run and the verification in `REPRODUCIBILITY.md` use capa 1 as reprocessed by the authors on 2026-11-23, after INDEC republished the quarters 2023Q4 to 2024Q3 with the redesigned questionnaire. That release has not yet been uploaded to the Dataverse; the upload is pending and is the authors' task. Earlier Dataverse releases are not guaranteed to reproduce the final results.
+**Capa 1 release.** The final run and the verification in `REPRODUCIBILITY.md` use capa 1 as reprocessed by the authors on 2026-11-23, after INDEC republished the quarters 2023Q4 to 2024Q3 with the redesigned questionnaire. That release was published in the Dataverse on 2026-12-16 as version 9 (V9) of the dataset. Use V9. Earlier Dataverse releases are not guaranteed to reproduce the final results.
 
 ### Included inputs
 
@@ -167,7 +167,7 @@ cd paper
 Rscript _pre-render.R
 ```
 
-The output was checked on 2026-12-12 against the frozen contracts. Of the 849 macros, 847 are identical to those of the manuscript's macro file. The other two, `plPreregCommit` and `plPreregDate`, are read from the git history of the authors' private repository, where the placebo protocol was committed on 2026-09-21 (commit `6074b42`). In this repository they come out as "??", and the script stops with an error and lists them.
+The output was checked on 2026-12-18 against the frozen contracts. Of the 876 macros, 874 are identical to those of the manuscript's macro file. The other two, `plPreregCommit` and `plPreregDate`, are read from the git history of the authors' private repository, where the placebo protocol was committed on 2026-09-21 (commit `6074b42`). In this repository they come out as "??", and the script stops with an error and lists them.
 
 The generators of the tables and figures of the manuscript are not included. They read the LaTeX sources of the manuscript under review.
 

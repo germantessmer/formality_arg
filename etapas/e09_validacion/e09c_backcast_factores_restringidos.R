@@ -245,6 +245,15 @@ rmse_restr <- sqrt(mean(comp$delta_restr_pp^2))
 rmse_no_tA <- sqrt(mean(comp$delta_no_tA_pp^2))
 max_delta_restr <- max(abs(comp$delta_restr_pp))
 max_delta_no_tA <- max(abs(comp$delta_no_tA_pp))
+# Ronda v4 (Paper 35, 14/12/2026): las mismas métricas solo sobre los trimestres retroproyectados (sin los
+# observados con el cuestionario nuevo, donde las tres series casi coinciden y diluyen r y RMSE)
+comp_retro <- comp[!paste0(comp$anio, "_T", comp$trim) %in% TRIMESTRES_OBSERVADOS, ]   # periodo aquí es "T4_2016"
+hard_stop(nrow(comp_retro) > 2L && nrow(comp_retro) < nrow(comp),
+          "e09c: la comparación no tiene trimestres retroproyectados y observados para separar", id = "F-09C-RETRO")
+cor_restr_retro  <- cor(comp_retro$tasa_base, comp_retro$tasa_restr)
+cor_no_tA_retro  <- cor(comp_retro$tasa_base, comp_retro$tasa_no_tA)
+rmse_restr_retro <- sqrt(mean(comp_retro$delta_restr_pp^2))
+rmse_no_tA_retro <- sqrt(mean(comp_retro$delta_no_tA_pp^2))
 
 cat(sprintf("\n   === Opción A (factores restringidos) ===\n"))
 cat(sprintf("   Correlación: %.4f | RMSE: %.3f pp | Delta máx: %.3f pp\n",
@@ -468,6 +477,12 @@ contrato_10i <- list(
   cor_no_tA         = round(cor_no_tA, 4),
   rmse_no_tA        = round(rmse_no_tA, 2),
   max_delta_no_tA   = round(max_delta_no_tA, 2),
+  # Ronda v4 (Paper 35, 14/12/2026): solo los trimestres retroproyectados, sin redondear
+  n_trimestres_retro = nrow(comp_retro),
+  cor_restr_retro    = cor_restr_retro,
+  rmse_restr_retro   = rmse_restr_retro,
+  cor_no_tA_retro    = cor_no_tA_retro,
+  rmse_no_tA_retro   = rmse_no_tA_retro,
   # D-100 (campos nuevos): el τ con que se clasificó a todos los ocupados y de qué campo de e08b sale
   umbral_calibracion = umbral,
   campo_umbral       = e09c_campo_umbral,   # D-106: el de las probabilidades del LASSO con el posterior

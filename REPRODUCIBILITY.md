@@ -35,6 +35,6 @@ The verification was done on 2026-12-12. For each of the 37 quarters, 2016Q4 to 
 
 The version of this package published in June 2026 included an earlier shim. It covered only component (A), the `sexo` relabel and three income variables. It no longer matched the current capa 2. The present `lib/derivar_capa2.R` replaces it.
 
-## Pending capa 1 release
+## Capa 1 release
 
-The verification above used capa 1 as reprocessed by the authors on 2026-11-23, after INDEC republished the quarters 2023Q4 to 2024Q3 with the redesigned questionnaire. That release has not yet been uploaded to the Dataverse; the upload is pending and is the authors' task. Earlier Dataverse releases are not guaranteed to reproduce the final results.
+The verification above used capa 1 as reprocessed by the authors on 2026-11-23, after INDEC republished the quarters 2023Q4 to 2024Q3 with the redesigned questionnaire. That release was published in the Dataverse on 2026-12-16 as version 9 (V9) of the dataset. Use V9. Earlier Dataverse releases are not guaranteed to reproduce the final results.

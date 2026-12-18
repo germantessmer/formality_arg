@@ -688,6 +688,10 @@ contrato_sens <- list(
   tasa_mean_legacy  = round(mean(gap_table$tasa_legacy) * 100, 1),
   definicion_legacy = "condicion_formalidad de eph_full sobre asalariados (condform_a_binario), ponderada; = oficial_condform de e11d/e11i (D-122)",
   pct_contributes = round(sum(indep$ind_aporta) / nrow(indep) * 100, 1),
+  # Ronda v4 (Paper 35, 14/12/2026): la misma proporción ponderada, y la tasa any-of sin redondear,
+  # para que el paper y la tesis redondeen a la resolución que imprimen
+  pct_contributes_ponderado = weighted.mean(indep$ind_aporta, indep$pondera) * 100,
+  tasa_indep_any_sin_redondear = mean(tasas_indep$tasa_anyof) * 100,
   # Tasas de independientes (para Quarto K-sensitivity)
   tasa_indep_any  = round(mean(tasas_indep$tasa_anyof) * 100, 1),
   tasa_indep_two  = round(mean(tasas_indep$tasa_twoof) * 100, 1),

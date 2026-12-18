@@ -19,6 +19,7 @@
 #           PATH_07_CONTRATO_GLM (n_train/n_test)
 #           PATH_07B_CONTRATO_GLM (métricas base)
 # OUTPUTS:  PATH_07D_CONTRATO_GLM (.rds)
+#           PATH_07D_RECIPE_GLM, PATH_07D_MODELO_GLM (receta preparada y LASSO, para e08b --variante interacciones)
 #           rdos/reportes/e07i_comp_coefs_GLM3T.csv
 #           rdos/reportes/e07i_tabla_glm_GLM3T.txt
 #
@@ -620,6 +621,69 @@ tic("glm post-LASSO 07d")
 m_glm_07d <- glm(formula_glm_07d, data = df_glm_07d, family = binomial(link = "logit"))
 toc()
 
+# AUC de prueba del GLM posterior (Paper 36, pedido de Germán del 14/12/2026): auc_test es el del LASSO en λ.1se y
+# auc_base_07b el del GLM posterior de e07g, que no son el mismo estimador. Se compara GLM posterior con GLM
+# posterior: misma muestra de prueba y el mismo roc() que e07g (sin ponderar, levels = c(0, 1), direction = "<").
+pred_post_07d <- pmax(0, pmin(1, as.vector(predict(m_glm_07d, newdata = as.data.frame(X_test)[, vars_disponibles, drop = FALSE],
+                                                   type = "response"))))
+roc_post_07d  <- roc(y_test, pred_post_07d, levels = c(0, 1), direction = "<", quiet = TRUE)
+auc_post_07d  <- as.numeric(auc(roc_post_07d))
+hard_stop(is.finite(contrato_07b$auc_roc) && is.finite(auc_post_07d),
+          "e07i: falta el AUC de prueba del GLM posterior (el propio o el de e07g)")
+cat(sprintf("  AUC de prueba del GLM posterior: %.4f | e07g: %.4f | diferencia: %+.4f\n",
+            auc_post_07d, contrato_07b$auc_roc, auc_post_07d - contrato_07b$auc_roc))
+# Hosmer-Lemeshow del GLM posterior (Germán, 14/12/2026): hl_stat es el del LASSO (pred_clip_07d); este replica el
+# de e07g (deciles por quantile() de la predicción y la misma fórmula) para comparar GLM posterior con GLM posterior
+grp_post_07d <- cut(pred_post_07d, breaks = quantile(pred_post_07d, probs = seq(0, 1, 0.1)),
+                    include.lowest = TRUE, labels = FALSE)
+hl_df_post_07d <- tibble(grupo = grp_post_07d, observado = y_test, predicho = pred_post_07d) %>%
+  group_by(grupo) %>%
+  summarise(n = n(), obs_formal = sum(observado), pred_media = mean(predicho), .groups = "drop")
+hl_stat_post_07d <- sum((hl_df_post_07d$obs_formal - hl_df_post_07d$n * hl_df_post_07d$pred_media)^2 /
+                        (hl_df_post_07d$n * hl_df_post_07d$pred_media * (1 - hl_df_post_07d$pred_media)), na.rm = TRUE)
+hl_pval_post_07d <- pchisq(hl_stat_post_07d, df = 8, lower.tail = FALSE)
+hard_stop(is.finite(hl_stat_post_07d) && is.finite(contrato_07b$hl_stat) && nrow(hl_df_post_07d) == nrow(contrato_07b$hl_df),
+          "e07i: el Hosmer-Lemeshow del GLM posterior no tiene los grupos de e07g")
+cat(sprintf("  Hosmer-Lemeshow del GLM posterior: χ²=%.3f, p=%s | e07g: χ²=%.3f\n",
+            hl_stat_post_07d, format.pval(hl_pval_post_07d, digits = 3), contrato_07b$hl_stat))
+# Prueba de DeLong pareada contra e07g (Germán, por Paper 36, 14/12/2026). Las filas de prueba son las mismas, en el
+# mismo orden: el codusu de df_test es el de claves_test de e07g (train_raw de e07i no guarda id_individuo_hist ni
+# periodo_id); la predicción de e07g recalculada con su coef_post sobre este X_test reproduce su pred_test (como
+# F-PART-FIDELIDAD de e07s); y su AUC, con este y_test, da el auc_roc de su contrato (eso ata y_test).
+source(here::here("lib", "posterior.R"), encoding = "UTF-8")   # predecir_posterior()
+pred_07g   <- contrato_07b$pred_test$clip
+dif_07g    <- tryCatch(max(abs(predecir_posterior(as.data.frame(X_test), contrato_07b$coef_post, "binomial") -
+                                 unname(contrato_07b$pred_test$raw))), error = function(e) NA_real_)   # dato, no freno
+roc_07g    <- roc(y_test, pred_07g, levels = c(0, 1), direction = "<", quiet = TRUE)
+hard_stop(identical(as.character(df_test$codusu), as.character(contrato_07b$claves_test$codusu)) &&
+            length(pred_07g) == length(y_test) &&
+            abs(as.numeric(auc(roc_07g)) - contrato_07b$auc_roc) <= TOL_PARTICION_PRED,
+          "e07i: la muestra de prueba no es la de e07g (codusu, largo o AUC recalculado)")
+cat(sprintf("  Predicción de e07g recalculada sobre el X_test de e07i: diferencia máxima %.3g (tolerancia %.0e)\n",
+            dif_07g, TOL_PARTICION_PRED))
+delong_07d <- roc.test(roc_post_07d, roc_07g, paired = TRUE, method = "delong")
+hard_stop(!is.null(delong_07d$conf.int) && length(delong_07d$conf.int) == 2,
+          "e07i: roc.test no devolvió el intervalo de la diferencia")
+cat(sprintf("  DeLong pareado (e07i menos e07g): %+.4f [IC95: %+.4f, %+.4f], p = %s\n",
+            auc_post_07d - as.numeric(auc(roc_07g)), delong_07d$conf.int[1], delong_07d$conf.int[2],
+            format.pval(delong_07d$p.value, digits = 3)))
+
+# Coeficientes y umbral del GLM posterior, para retroproyectar con interacciones (Paper 36, pedido de Germán
+# del 14/12/2026; e08b --variante interacciones). Mismo camino que e07g: coef_post por predecir_posterior()
+# y umbral de Youden sobre la ROC sin ponderar de la muestra de prueba.
+coef_post_07d <- coef(m_glm_07d)
+hard_stop(isTRUE(m_glm_07d$converged) && !anyNA(coef_post_07d) && "(Intercept)" %in% names(coef_post_07d),
+          "e07i: el GLM posterior no convergió o tiene coeficientes NA (alias); e08b no puede retroproyectar con él")
+dif_coef_post_07d <- max(abs(predecir_posterior(as.data.frame(X_test), coef_post_07d, "binomial") -
+                             as.vector(predict(m_glm_07d, newdata = as.data.frame(X_test)[, vars_disponibles, drop = FALSE],
+                                               type = "response"))))
+hard_stop(dif_coef_post_07d <= TOL_PARTICION_PRED,
+          "e07i: predecir_posterior() con coef_post no reproduce predict() del GLM posterior en la muestra de prueba")
+umbral_post_07d <- coords(roc_post_07d, x = "best", best.method = "youden",
+                          ret = c("threshold", "sensitivity", "specificity"), transpose = FALSE)$threshold[1]
+cat(sprintf("  coef_post: %d coeficientes, predecir_posterior() = predict() (dif. máx. %.3g) | umbral de Youden del posterior: %.4f\n",
+            length(coef_post_07d), dif_coef_post_07d, umbral_post_07d))
+
 # Errores robustos HC1 clusterizados por codusu
 vcov_cl_07d      <- vcovCL(m_glm_07d, cluster = ~codusu, type = "HC1")
 test_robusto_07d <- coeftest(m_glm_07d, vcov = vcov_cl_07d)
@@ -781,6 +845,19 @@ contrato_07d <- list(
   auc_test          = auc_val_07d,
   auc_base_07b      = AUC_BASE_07B,
   delta_auc_vs_07b  = auc_val_07d - AUC_BASE_07B,
+  auc_test_post     = auc_post_07d,                            # GLM posterior de e07i en la muestra de prueba
+  delta_auc_post_vs_07g = auc_post_07d - contrato_07b$auc_roc, # contra el GLM posterior de e07g (mismo roc())
+  hl_stat_post      = hl_stat_post_07d,                        # Hosmer-Lemeshow del GLM posterior (método de e07g)
+  hl_pval_post      = hl_pval_post_07d,
+  hl_df_post        = hl_df_post_07d,
+  delong_diff       = auc_post_07d - as.numeric(auc(roc_07g)),   # DeLong pareado contra e07g, mismas filas de prueba
+  delong_ci_lo      = delong_07d$conf.int[1],
+  delong_ci_hi      = delong_07d$conf.int[2],
+  delong_p          = delong_07d$p.value,
+  dif_pred_07g      = dif_07g,                                   # e07g recalculado sobre este X_test vs su pred_test
+  coef_post         = coef_post_07d,                             # GLM posterior, para e08b --variante interacciones
+  post_convergio    = isTRUE(m_glm_07d$converged),
+  umbral_youden_post = umbral_post_07d,                          # Youden del GLM posterior (umbral_youden es el del LASSO)
   auc_boot          = auc_boot_summary_07d,
   pct_pred_fuera_01 = pct_fuera_07d,
   umbral_youden     = umbral_07d,
@@ -835,6 +912,10 @@ contrato_07d <- list(
 
 saveRDS(contrato_07d, PATH_07D_CONTRATO_GLM)
 cat("  [✅] Contrato guardado:", basename(PATH_07D_CONTRATO_GLM), "\n")
+# Receta preparada y LASSO, para que e08b --variante interacciones hornee el panel como este script
+saveRDS(recipe_prepped_07d, PATH_07D_RECIPE_GLM)
+saveRDS(cv_fit_07d,         PATH_07D_MODELO_GLM)
+cat("  [✅] Receta y modelo guardados:", basename(PATH_07D_RECIPE_GLM), "|", basename(PATH_07D_MODELO_GLM), "\n")
 
 # 📑 Checklist -----------------------------------------------------------------
 end_time <- Sys.time()

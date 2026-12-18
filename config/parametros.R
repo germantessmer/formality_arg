@@ -21,11 +21,23 @@ suppressPackageStartupMessages({
 RUTA_PROYECTO <- here::here()                      # C:/formality_doc
 RUTA_SCRIPTS  <- file.path(RUTA_PROYECTO, "etapas")
 
-# Insumos congelados DENTRO del proyecto (vintage D-098; ver MANIFEST.md)
+# Insumos congelados del vintage D-098 (ver MANIFEST.md, sección «insumos\capa2\»)
 # Trailing slash preservado: hay scripts que concatenan con paste0().
+# D-125 (Tesis 43, 13/12/2026): la copia canónica es una sola, compartida con el paper. Su carpeta la da
+# REPRO_RUTA_BASES_CANONICA (en esta máquina, .Renviron: C:/oes/vintages/capa2_D098); sin la variable, la de
+# siempre, insumos/capa2 del proyecto (la del paquete de réplica). Lo que garantiza el vintage es el contenido, no
+# la ruta: F-13B-SHA compara los 37 archivos leídos con los SHA-256 de MANIFEST.md.
 # D-098 (fase 1): REPRO_RUTA_BASES apunta a otro vintage (el archivado D-087, solo para el
-# ensayo de equivalencia y la prueba de mecanismo). Registro: docs/METAPARAMETROS.md, "Datos y ventana".
-RUTA_BASES_DEFAULT <- paste0(file.path(RUTA_PROYECTO, "insumos", "capa2"), "/")
+# ensayo de equivalencia y la prueba de mecanismo) y es un ajuste NO canónico (F-AJUSTES-CANONICOS).
+# Registro: docs/METAPARAMETROS.md, "Datos y ventana".
+RUTA_BASES_DEFAULT <- if (nzchar(Sys.getenv("REPRO_RUTA_BASES_CANONICA", ""))) {
+  paste0(sub("/+$", "", normalizePath(Sys.getenv("REPRO_RUTA_BASES_CANONICA"), winslash = "/", mustWork = FALSE)), "/")
+} else paste0(file.path(RUTA_PROYECTO, "insumos", "capa2"), "/")
+if (!dir.exists(RUTA_BASES_DEFAULT))
+  stop("RUTA_BASES_DEFAULT no existe: ", RUTA_BASES_DEFAULT, if (nzchar(Sys.getenv("REPRO_RUTA_BASES_CANONICA", "")))
+    " (REPRO_RUTA_BASES_CANONICA apunta a una carpeta inexistente)" else
+    " (sin REPRO_RUTA_BASES_CANONICA se lee insumos/capa2 del proyecto; definirla en .Renviron si la capa 2 está en otro lado)",
+    call. = FALSE)
 RUTA_BASES <- if (nzchar(Sys.getenv("REPRO_RUTA_BASES", ""))) {
   paste0(sub("/+$", "", normalizePath(Sys.getenv("REPRO_RUTA_BASES"), winslash = "/", mustWork = FALSE)), "/")
 } else RUTA_BASES_DEFAULT
@@ -431,6 +443,9 @@ PATH_07_CONTRATO_GLM   <- file.path(DIR_CONTRATOS, paste0("e07f_contrato_lasso_"
 PATH_07B_CONTRATO_GLM  <- file.path(DIR_CONTRATOS, paste0("e07g_contrato_postlasso_",      SUFIJO_MODELO_GLM, ".rds"))
 PATH_07C_CONTRATO_GLM  <- file.path(DIR_CONTRATOS, paste0("e07h_contrato_tiempo_",         SUFIJO_MODELO_GLM, ".rds"))
 PATH_07D_CONTRATO_GLM  <- file.path(DIR_CONTRATOS, paste0("e07i_contrato_interacciones_",  SUFIJO_MODELO_GLM, ".rds"))
+# Paper 36 (14/12/2026): la receta y el LASSO de e07i, para retroproyectar con interacciones (e08b --variante interacciones)
+PATH_07D_RECIPE_GLM    <- file.path(DIR_MODELOS,   paste0("e07i_recipe_interacciones_",    SUFIJO_MODELO_GLM, ".rds"))
+PATH_07D_MODELO_GLM    <- file.path(DIR_MODELOS,   paste0("e07i_modelo_interacciones_",    SUFIJO_MODELO_GLM, ".rds"))
 PATH_07E_HTML_GLM      <- file.path(DIR_REPORTES,  paste0("e07j_reporte_GLM_",             SUFIJO_MODELO_GLM, ".html"))
 PATH_07E_TXT_GLM       <- file.path(DIR_REPORTES,  paste0("e07j_notas_paper_",             SUFIJO_MODELO_GLM, ".txt"))
 PATH_07A_CONTRATO_GLM  <- PATH_07_CONTRATO_GLM
@@ -515,6 +530,8 @@ PATH_08C_HTML_LPM      <- file.path(DIR_REPORTES,  paste0("e08g_reporte_hibrido_
 # — GLM —
 PATH_08_PANEL_GLM      <- file.path(DIR_DATOS,     paste0("08_panel_formalidad_",         SUFIJO_MODELO_GLM, ".rds"))
 PATH_08_CONTRATO_GLM   <- file.path(DIR_CONTRATOS, paste0("e08b_contrato_backcasting_",   SUFIJO_MODELO_GLM, ".rds"))
+# e08b --variante interacciones: comparación de la serie retroproyectada base contra la de e07i (no escribe panel)
+PATH_08_CONTRATO_INTER_GLM <- file.path(DIR_CONTRATOS, paste0("e08b_contrato_interacciones_", SUFIJO_MODELO_GLM, ".rds"))
 PATH_08B_HTML_GLM      <- file.path(DIR_REPORTES,  paste0("e08e_reporte_backcasting_",    SUFIJO_MODELO_GLM, ".html"))
 PATH_08C_HTML_GLM      <- file.path(DIR_REPORTES,  paste0("e08h_reporte_hibrido_",        SUFIJO_MODELO_GLM, ".html"))
 

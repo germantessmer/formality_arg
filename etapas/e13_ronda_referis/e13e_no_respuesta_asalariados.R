@@ -12,7 +12,7 @@
 #      (c) coincidencia entre PP07H y EMPLEO, sin ponderar (observados), con la tabla cruzada completa;
 #      (d) cota del efecto sobre la tasa de formalidad de los ocupados, en pp (observados);
 #   3. las INFORMATIVAS (IMPUTA, ESTADO 0, CAT_OCUP 0 o 9, no asalariados con PP07H 1 o 2, asalariados de la ventana
-#      frente al log de e09h);
+#      frente al log de e09h; desde Tesis 43, no asalariados en total y con PP07H 0, y cuentapropistas con PP07H 2);
 #   4. la REGLA DE RESULTADOS de D-103 («Qué pasa con cada resultado»), como texto en el contrato.
 #   Grupos: ventana (VENTANA_BASE_4T), otros observados (TRIMESTRES_OBSERVADOS fuera de la ventana), anteriores al
 #   rediseño (TRIMESTRES_PANEL antes de PRIMER_TRIMESTRE_REDISENO). (a), (b) y (d): máximo del grupo; (c): mínimo.
@@ -199,6 +199,10 @@ inf <- rbindlist(lapply(TRIMESTRES_PANEL, function(q) {
   data.table(trimestre = q, estado_0 = sum(es[codigo == "0"]$n), estado_no_4 = sum(es[codigo != "4"]$n),
              cat_0_9 = sum(mo[codigo %in% c("0", "9")]$n),
              noasal_pp07h_1 = sum(mo[codigo != "3" & codigo2 == "1"]$n), noasal_pp07h_2 = sum(mo[codigo != "3" & codigo2 == "2"]$n),
+             # Tesis 43: apertura por categoría para el cap. 2 (l. 37 y nota de tbl-legacy): CAT_OCUP 1 patrón,
+             # 2 cuentapropista, 4 trabajador familiar; PP07H 0 es «No corresponde»
+             noasal_n = sum(mo[codigo != "3"]$n), noasal_pp07h_0 = sum(mo[codigo != "3" & codigo2 == "0"]$n),
+             cprop_pp07h_2 = sum(mo[codigo == "2" & codigo2 == "2"]$n),
              imputa_0 = sum(ai[codigo2 == "0"]$n), imputa_1 = sum(ai[codigo2 == "1"]$n), imputa_vacia = sum(ai[codigo2 == "(vacia)"]$n),
              imputa_no_disponible = sum(ai[codigo2 == "(no disponible)"]$n),
              imputa_1_pp07h = paste(ai[codigo2 == "1"]$codigo, ai[codigo2 == "1"]$n, sep = "=", collapse = " "))
@@ -212,6 +216,9 @@ lin("ESTADO 0 (sin entrevista individual), máximo por trimestre: ", max(inf$est
 lin("Ocupados con CAT_OCUP 0 o 9, total de los 37 trimestres: ", sum(inf$cat_0_9))
 lin("Ocupados no asalariados con PP07H = 1, total: ", sum(inf$noasal_pp07h_1), " | con PP07H = 2, total: ", sum(inf$noasal_pp07h_2),
     " (máximo por trimestre en los anteriores al rediseño: ", max(inf[trimestre %in% PREV]$noasal_pp07h_2), ")")
+lin("Anteriores al rediseño: no asalariados ", sum(inf[trimestre %in% PREV]$noasal_n), ", con PP07H = 0 ",
+    sum(inf[trimestre %in% PREV]$noasal_pp07h_0), "; cuentapropistas con PP07H = 2 ", sum(inf[trimestre %in% PREV]$cprop_pp07h_2),
+    " de ", sum(inf[trimestre %in% PREV]$noasal_pp07h_2), " no asalariados con PP07H = 2")
 lin("Asalariados de la ventana, microdato D-098 menos log de e09h (vintage D-020): ",
     paste(e09h$trimestre, e09h$dif, sep = " = ", collapse = " | "))
 
